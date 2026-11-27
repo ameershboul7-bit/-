@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكم ومعلّم الرياضات | تنس الطاولة والكرة الطائرة بالذكاء الاصطناعي</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #132238;
+      --muted: #52657d;
+      --primary: #0d6efd;
+      --primary-dark: #0a53be;
+      --accent: #0ea5a4;
+      --border: #dce4ef;
+      --success-bg: #e8f7ee;
+      --success-text: #136f3a;
+      --warn-bg: #fff6e5;
+      --warn-text: #8a5300;
+      --danger-bg: #fdecec;
+      --danger-text: #9b1c1c;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(19, 34, 56, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b2545 0%, #134074 55%, #0d9488 100%);
+      color: #fff;
+      padding: 26px 18px 22px;
+      box-shadow: 0 6px 20px rgba(11, 37, 69, 0.18);
+      transition: background 0.3s ease;
+    }
+
+    header.vb-theme {
+      background: linear-gradient(135deg, #1e293b 0%, #9a3412 58%, #d97706 100%);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    header p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.98rem;
+    }
+
+    .sport-switcher {
+      display: flex;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sport-btn {
+      background: transparent;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .sport-btn.active {
+      background: #fff;
+      color: #0b2545;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px auto 0;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #0b2545;
+      border-color: #fff;
+    }
+
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+      color: #0b2545;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #134074;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    ul.clean-list {
+      margin: 0;
+      padding-right: 20px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #c6d3e3;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    button.primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary:hover {
+      background: #e2ebf5;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid #cfe0f2;
+      color: #134074;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .chip:hover {
+      background: #dcebfa;
+    }
+
+    .verdict-box {
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+      border: 1px solid transparent;
+    }
+
+    .verdict-box.ai {
+      background: #eef6ff;
+      border-color: #bdd9ff;
+    }
+
+    .verdict-box.local {
+      background: var(--warn-bg);
+      border-color: #f3d299;
+    }
+
+    .verdict-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tag.ai-tag {
+      background: #0d6efd;
+      color: #fff;
+    }
+
+    .tag.local-tag {
+      background: #b45309;
+      color: #fff;
+    }
+
+    .small-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .status-ok {
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      text-align: center;
+    }
+
+    .player-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .score-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #0b2545;
+      margin: 8px 0;
+    }
+
+    .server-pill {
+      display: inline-block;
+      background: #0d9488;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .server-pill.muted-pill {
+      background: #94a3b8;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0d6efd;
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+
+    .spatial-diagram {
+      background: #0f2942;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .spatial-diagram svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .sim-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .sim-result {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .sim-result.ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #b7e4c7;
+    }
+
+    .sim-result.bad {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #f5c2c7;
+    }
+
+    .court-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #fef3c7;
+      border: 3px solid #d97706;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .pos-cell {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.9rem;
+    }
+
+    .pos-cell strong {
+      display: block;
+      color: #9a3412;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .net-banner {
+      background: #1e293b;
+      color: #fff;
+      text-align: center;
+      padding: 6px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .assistant-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #c6d3e3;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-pill-btn.active {
+      background: #0b2545;
+      color: #fff;
+      border-color: #0b2545;
+    }
+
+    .locked-banner {
+      background: #e8f7ee;
+      border: 1px solid #b7e4c7;
+      color: #136f3a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input.key-locked {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      cursor: not-allowed;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .video-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .player-stage {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #081526;
+      aspect-ratio: 16 / 9;
+      border: 1px solid #234268;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .player-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vid-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .vid-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.08s linear;
+    }
+
+    .speed-mini-btn {
+      background: #fff;
+      color: #0b2545;
+      border: 1px solid #c6d3e3;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .speed-mini-btn:hover {
+      background: #e2ebf5;
+    }
+
+    .player-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .video-title {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #0b2545;
+      font-weight: 700;
+    }
+
+    .video-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .step-caption {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      color: #132238;
+      font-weight: 600;
+    }
+
+    .name-edit-input {
+      max-width: 220px;
+      margin: 6px auto 4px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .league-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table.league-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+
+    table.league-table th,
+    table.league-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    table.league-table th {
+      background: #0b2545;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .score-mini-input {
+      width: 64px !important;
+      padding: 6px 8px !important;
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header id="mainHeader">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1 id="headerTitle">🏓 حكم ومعلّم تنس الطاولة</h1>
+          <p id="headerSubtitle">قوانين رسمية مبسطة، ذكاء مكاني وزوايا الطاولة، تعليم المبتدئين، ومساعد ذكاء اصطناعي</p>
+        </div>
+
+        <div class="sport-switcher" role="group" aria-label="اختيار الرياضة">
+          <button class="sport-btn active" id="btnSportTT" type="button" onclick="switchSport('tt')">🏓 تنس الطاولة</button>
+          <button class="sport-btn" id="btnSportVB" type="button" onclick="switchSport('vb')">🏐 الكرة الطائرة</button>
+        </div>
+      </div>
+
+      <!-- تبويبات تنس الطاولة -->
+      <nav class="tabs" id="tabsTT" role="tablist">
+        <button class="tab-btn active" data-tab="tt-referee" role="tab">🤖 مساعد الذكاء الاصطناعي</button>
+        <button class="tab-btn" data-tab="tt-rules" role="tab">📘 القوانين</button>
+        <button class="tab-btn" data-tab="tt-spatial" role="tab">📐 الذكاء المكاني والزوايا</button>
+        <button class="tab-btn" data-tab="tt-learn" role="tab">🎯 تعليم المبتدئين</button>
+        <button class="tab-btn" data-tab="tt-score" role="tab">🔢 عدّاد النقاط</button>
+      </nav>
+
+      <!-- تبويبات الكرة الطائرة -->
+      <nav class="tabs" id="tabsVB" role="tablist" style="display: none;">
+        <button class="tab-btn active" data-tab="vb-rules" role="tab">📘 قوانين الكرة الطائرة</button>
+        <button class="tab-btn" data-tab="vb-how" role="tab">🏐 طريقة اللعب والدوران</button>
+        <button class="tab-btn" data-tab="vb-referee" role="tab">🤖 مساعد الطائرة AI</button>
+        <button class="tab-btn" data-tab="vb-score" role="tab">🔢 عدّاد أشواط الطائرة</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== أقسام تنس الطاولة ==================== -->
+    <section id="tt-referee" class="panel active">
+      <div class="card" id="apiSetupCard">
+        <h2>إعداد مساعد الذكاء الاصطناعي (Gemini API)</h2>
+        <p class="small-note">
+          أدخل مفتاح Gemini API للحصول على إجابات ذكية وتفصيلية في التحكيم، التدريب، أو شرح القوانين. عند قفل المفتاح، يتم إخفاؤه وحمايته من التعديل المباشر في الواجهة. إذا لم تدخل مفتاحاً أو حدث انقطاع في الاتصال، يعمل المساعد الداخلي الفوري تلقائياً كخيار احتياطي.
+        </p>
+        <div id="apiFormArea">
+          <div class="grid-2" style="margin-top: 10px;">
+            <div>
+              <label for="apiKeyInput">مفتاح Gemini API</label>
+              <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
+            </div>
+            <div>
+              <label for="modelInput">النموذج</label>
+              <select id="modelInput">
+                <option value="gemini-2.5-flash" selected>gemini-2.5-flash (موصى به وسريع)</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro (تحليل أعمق)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="primary" id="saveKeyBtn" type="button">حفظ وقفل المفتاح</button>
+            <button class="secondary" id="clearKeyBtn" type="button">مسح المفتاح</button>
+            <span id="keyStatus" class="small-note"></span>
+          </div>
+        </div>
+        <div id="lockedKeyArea" style="display: none;">
+          <div class="locked-banner" id="lockedSummaryText">
+            🔒 المفتاح مقفل ومحمي من التعديل في الواجهة.
+          </div>
+          <div class="btn-row">
+            <button class="secondary" id="unlockKeyBtn" type="button">إلغاء القفل لتعديل/مسح المفتاح</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>مساعد الذكاء الاصطناعي — تنس الطاولة</h2>
+
+        <div class="assistant-mode-bar" role="group" aria-label="نمط المساعد">
+          <button class="mode-pill-btn active" type="button" data-tt-mode="judge">⚖️ تحكيم موقف</button>
+          <button class="mode-pill-btn" type="button" data-tt-mode="coach">🎯 تدريب وتطوير</button>
+          <button class="mode-pill-btn" type="button" data-tt-mode="explain">📘 شرح قانون</button>
+        </div>
+
+        <label for="incidentInput">اسأل المساعد أو اشرح الحالة التي حدثت في المباراة:</label>
+        <textarea
+          id="incidentInput"
+          placeholder="مثال: أثناء الإرسال لمست الكرة أعلى الشبكة ثم هبطت في ملعب المنافس بشكل صحيح، ما الحكم؟"
+        ></textarea>
+
+        <div class="small-note">أمثلة سريعة لتجربتها:</div>
+        <div class="chips">
+          <button class="chip tt-chip" type="button" data-sample="أثناء الإرسال لمست الكرة أعلى الشبكة ودخلت ملعب الخصم، ما الحكم؟">لمس الشبكة في الإرسال</button>
+          <button class="chip tt-chip" type="button" data-sample="الكرة لمست حافة الطاولة العلوية أثناء اللعب العادي، هل تُحتسب نقطة؟">لمس حافة الطاولة</button>
+          <button class="chip tt-chip" type="button" data-sample="النتيجة 10-10، هل يفوز اللاعب الذي يسجل النقطة 11 مباشرة؟">قاعدة 10-10 وفارق النقطتين</button>
+          <button class="chip tt-chip" type="button" data-sample="أثناء ضرب الكرة لمست الطاولة بيدي الحرة التي لا تحمل المضرب، ما القرار؟">لمس الطاولة باليد الحرة</button>
+          <button class="chip tt-chip" type="button" data-sample="كيف أحسّن دقة الضربة الأمامية والثبات في التبادل الطويل للمبتدئين؟">تمرين تحسين الضربة الأمامية</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="judgeBtn" type="button">اسأل المساعد الآن</button>
+          <button class="secondary" id="resetIncidentBtn" type="button">مسح النص</button>
+        </div>
+
+        <div id="verdictContainer"></div>
+      </div>
+    </section>
+
+    <section id="tt-rules" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. قواعد الإرسال الصحيح</h2>
+          <ul class="clean-list">
+            <li>تبدأ الكرة ثابتة وحرة ومكشوفة على راحة اليد المبسوطة للخادم (غير المغلقة).</li>
+            <li>يجب رمي الكرة عمودياً نحو الأعلى دون دوران، بارتفاع لا يقل عن <strong>16 سم</strong> فوق راحة اليد.</li>
+            <li>تُضرب الكرة وهي هابطة بحيث تكون خلف خط النهاية أو ممتدة فوقه، ولا تُحجب عن نظر المستقبل.</li>
+            <li>يجب أن تلمس الكرة ملعب المرسل أولاً، ثم تمر فوق/حول الشبكة لتلمس ملعب المستقبل.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>2. النقاط والأشواط وتبديل الإرسال</h2>
+          <ul class="clean-list">
+            <li>يُحسم الشوط لصالح أول لاعب يصل إلى <strong>11 نقطة</strong> بشرط التقدم بفارق <strong>نقطتين</strong> على الأقل.</li>
+            <li>إذا أصبحت النتيجة <strong>10–10</strong>، يستمر اللعب ويتبادل اللاعبان الإرسال نقطة بنقطة حتى يتقدم أحدهما بفارق نقطتين.</li>
+            <li>يتبدل الإرسال كل <strong>نقطتين</strong> طوال الشوط (باستثناء حالات التعادل 10-10 وما بعدها).</li>
+            <li>تُقام المباريات عادةً بنظام الأفضل من 3 أو 5 أو 7 أشواط.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>3. إعادة النقطة (Let)</h2>
+          <ul class="clean-list">
+            <li>إذا لمست الكرة أثناء الإرسال مجموعة الشبكة ثم عبرت، أو أعاقت المستقبل/ردّه دون أن تكون ضربة إرجاع صحيحة، تُعاد النقطة (Let).</li>
+            <li>تُعاد النقطة إذا لم يكن المستقبل مستعداً ولم يحاول ضرب الكرة.</li>
+            <li>تُعاد النقطة إذا حدث تشويش أو إزعاج خارجي خارج عن إرادة اللاعبين يؤثر في مجرى النقطة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>4. متى يخسر اللاعب النقطة؟</h2>
+          <ul class="clean-list">
+            <li>إذا أخطأ في الإرسال الصحيح أو لم يمرر الكرة فوق/حول الشبكة إلى ملعب الخصم.</li>
+            <li>إذا لمس سطح الطاولة بيده الحرة أثناء اللعب.</li>
+            <li>إذا حرّك سطح الطاولة أو أزاحه أثناء النقطة.</li>
+            <li>إذا لمست الكرة ملعبه مرتين متتاليتين أو لمسها بملابسه أو جسمه قبل أن تعبر خط الطاولة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>5. قواعد الزوجي وترتيب الضرب</h2>
+          <ul class="clean-list">
+            <li>يجب في الإرسال أن تلمس الكرة أولاً النصف الأيمن لملعب المرسل ثم تعبر قطرياً إلى النصف الأيمن لملعب المستقبل.</li>
+            <li>يتبادل الشريكان ضرب الكرة بالتناوب؛ فلا يجوز للاعب نفسه ضرب الكرة مرتين متتاليتين في التبادل نفسه.</li>
+            <li>عند تبديل الإرسال وتغير المرسل، ينتقل المستقبل السابق ليصبح مرسلاً ويتبدل ترتيب الاستقبال وفق النظام الرسمي.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>6. الاستراحات والمضرب والكرة والآداب الرياضية</h2>
+          <ul class="clean-list">
+            <li>يُسمح بوقت راحة (Time-out) لمدة تصل إلى <strong>دقيقة واحدة</strong> لكل لاعب أو ثنائي مرة واحدة في المباراة.</li>
+            <li>يُسمح بالاستراحة بين الأشواط لمدة لا تزيد عن <strong>دقيقة واحدة</strong>، وتغيير الجهات عند نهاية كل شوط (وفي الشوط الفاصل عند وصول أحد اللاعبين إلى 5 نقاط).</li>
+            <li>يجب أن يكون أحد وجهي المضرب بلون أحمر والآخر بلون أسود داكن (أو لون معتمد رسمياً) بوضوح، وتكون الكرة قطرها 40 مم+.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tt-spatial" class="panel">
+      <div class="card">
+        <h2>📐 الذكاء المكاني وأبعاد الطاولة ومسارات اللعب</h2>
+        <p class="small-note">
+          فهم الأبعاد الرسمية للطاولة وزوايا ارتداد الكرة يساعد اللاعب على التمركز الصحيح، ويساعد الحكم في تقدير صحة الإرسال والارتفاعات القانونية.
+        </p>
+
+        <div class="spatial-diagram">
+          <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" aria-label="مخطط أبعاد طاولة تنس الطاولة">
+            <rect x="70" y="35" width="500" height="230" rx="6" fill="#1d63b8" stroke="#ffffff" stroke-width="4" />
+            <line x1="70" y1="150" x2="570" y2="150" stroke="#ffffff" stroke-width="2.5" />
+            <line x1="320" y1="22" x2="320" y2="278" stroke="#38bdf8" stroke-width="5" stroke-dasharray="6,4" />
+            <line x1="120" y1="210" x2="510" y2="90" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8,5" />
+            <circle cx="120" cy="210" r="7" fill="#fbbf24" />
+            <circle cx="510" cy="90" r="7" fill="#22c55e" />
+
+            <text x="320" y="20" fill="#e2e8f0" font-size="14" text-anchor="middle" font-weight="bold">الطول الرسمي: 2.74 م (274 سم) | الشبكة: ارتفاع 15.25 سم</text>
+            <text x="320" y="293" fill="#cbd5e1" font-size="13" text-anchor="middle">العرض الرسمي: 1.525 م (152.5 سم) | ارتفاع الطاولة عن الأرض: 76 سم</text>
+            <text x="195" y="238" fill="#fef08a" font-size="12" text-anchor="middle">نصف المرسل الأيمن</text>
+            <text x="455" y="72" fill="#bbf7d0" font-size="12" text-anchor="middle">نصف المستقبل الأيمن (قطري)</text>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom: 0;">
+            <h3>1. الإدراك المكاني في الإرسال</h3>
+            <ul class="clean-list">
+              <li><strong>المستوى العمودي للرمي:</strong> يجب رمي الكرة عمودياً بزاوية قريبة من 90° بارتفاع لا يقل عن <strong>16 سم</strong> فوق راحة اليد.</li>
+              <li><strong>منطقة الإرسال القانونية:</strong> تُضرب الكرة خلف خط النهاية (الـ 274 سم) وفوق مستوى سطح اللعب دون حجبها بالجسم أو الذراع.</li>
+              <li><strong>الإرسال القطري في الزوجي:</strong> يجب أن تلمس الكرة النصف الأيمن للمرسل ثم تعبر قطرياً لتلمس النصف الأيمن للمستقبل.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3>2. زوايا الارتداد والتمركز</h3>
+            <ul class="clean-list">
+              <li><strong>الزاوية الحادة (Short Angle):</strong> الكرات القصيرة القريبة من الشبكة تتطلب التقدم للأمام بخطوة سريعة (Footwork) وعدم الانتظار خلف الطاولة.</li>
+              <li><strong>الزوايا الجانبية الواسعة:</strong> عند توجيه الكرة إلى أقصى زاوية الطاولة، يزداد المسار المتاح للخصم، لذا يجب العودة فوراً لمركز الاستعداد.</li>
+              <li><strong>السطح العلوي مقابل الجانب:</strong> الحافة العلوية جزء من سطح اللعب (نقطة صحيحة)، أما الجدار الجانبي الرأسي للطاولة فخارج اللعب.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧪 محاكي قوانين الإرسال الواقعي (تنس الطاولة)</h2>
+        <p class="small-note">
+          جرّب سيناريوهات إرسال واقعية أو اضبط شروط الرمي والضرب والارتداد لترى فوراً: هل الإرسال قانوني، أم خطأ مباشر (نقطة للمستقبل)، أم إعادة نقطة (Let)؟
+        </p>
+
+        <div class="chips" style="margin-bottom: 12px;">
+          <button class="chip" type="button" onclick="applyServePreset('legal')">✅ إرسال قانوني مثالي</button>
+          <button class="chip" type="button" onclick="applyServePreset('lowToss')">⚠️ رمي منخفض (أقل من 16 سم)</button>
+          <button class="chip" type="button" onclick="applyServePreset('hidden')">🙈 حجب الكرة باليد/الجسم</button>
+          <button class="chip" type="button" onclick="applyServePreset('netLet')">🔁 لمس الشبكة ثم عبور صحيح (Let)</button>
+          <button class="chip" type="button" onclick="applyServePreset('overTable')">❌ ضرب الكرة فوق الطاولة</button>
+        </div>
+
+        <div class="sim-box">
+          <div class="grid-2" style="margin-bottom: 12px;">
+            <div>
+              <label for="servePalmType">1. حالة راحة اليد والكرة قبل الرمي:</label>
+              <select id="servePalmType">
+                <option value="open_free" selected>ثابتة وحرة ومكشوفة على راحة اليد المبسوطة</option>
+                <option value="closed_pinched">الكرة ممسوكة أو مضغوطة أو غير مكشوفة</option>
+              </select>
+            </div>
+            <div>
+              <label for="serveVisibility">2. وضوح رؤية الكرة للمستقبل والحكم:</label>
+              <select id="serveVisibility">
+                <option value="clear" selected>مكشوفة بالكامل وغير محجوبة</option>
+                <option value="obscured">محجوبة باليد أو الذراع أو الكتف أو الجسم</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="range-row">
+            <label for="tossHeightRange">3. ارتفاع الرمي العمودي فوق راحة اليد (الحد الأدنى 16 سم):</label>
+            <strong id="tossHeightVal">20 سم</strong>
+          </div>
+          <input type="range" id="tossHeightRange" min="4" max="45" value="20" />
+
+          <div class="range-row">
+            <label for="tossAngleRange">4. انحراف زاوية الرمي عن الخط العمودي (0° = عمودي تماماً):</label>
+            <strong id="tossAngleVal">8°</strong>
+          </div>
+          <input type="range" id="tossAngleRange" min="0" max="60" value="8" />
+
+          <div class="range-row">
+            <label for="contactPosRange">5. موقع ضرب الكرة بالنسبة لخط نهاية الطاولة (موجب = خلف الخط):</label>
+            <strong id="contactPosVal">+15 سم خلف الخط</strong>
+          </div>
+          <input type="range" id="contactPosRange" min="-25" max="45" value="15" />
+
+          <div class="grid-2" style="margin-top: 8px;">
+            <div>
+              <label for="serveBounceOwn">6. لمسة الكرة الأولى بعد الضرب:</label>
+              <select id="serveBounceOwn">
+                <option value="own_court" selected>تلمس ملعب المرسل أولاً</option>
+                <option value="missed_own">تخطئ ملعب المرسل أو تلمس الشبكة دون عبور</option>
+              </select>
+            </div>
+            <div>
+              <label for="serveNetTouch">7. ملامسة الكرة للشبكة أثناء العبور:</label>
+              <select id="serveNetTouch">
+                <option value="clean" selected>تمر فوق الشبكة دون لمسها</option>
+                <option value="net_in">تلمس الشبكة وتعبر إلى ملعب المستقبل بشكل صحيح</option>
+              </select>
+            </div>
+          </div>
+
+          <canvas id="serveSimCanvas" width="600" height="190" style="width:100%; height:auto; margin-top:12px; border-radius:10px; background:#0b2545; border:1px solid #1e3a5f;"></canvas>
+
+          <div id="spatialSimResult" class="sim-result ok"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tt-learn" class="panel">
+      <div class="card">
+        <h2>مسار تعليمي سريع للمبتدئين في تنس الطاولة (6 خطوات)</h2>
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="card" style="margin-bottom: 0;">
+            <h3><span class="step-num">1</span>مسكة المضرب</h3>
+            <p class="small-note">
+              <strong>مسكة المصافحة (Shakehand):</strong> الأكثر شيوعاً وتوازناً بين الهجوم والدفاع. <strong>مسكة القلم (Penhold):</strong> تمنح مرونة عالية في المعصم وسرعة في الإرسال واللعب القريب من الطاولة.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3><span class="step-num">2</span>الوقفة والاتزان</h3>
+            <p class="small-note">
+              افتح قدميك أوسع قليلاً من عرض الكتفين، واجعل الركبتين مثنيتين قليلاً مع ميل خفيف للأمام لتكون جاهزاً للتحرك في أي اتجاه.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3><span class="step-num">3</span>التحكم والضربة الأساسية</h3>
+            <p class="small-note">
+              ابدأ بالضربة الأمامية (Forehand) والخلفية (Backhand) على سرعة متوسطة؛ ركّز على متابعة الكرة بعينيك وضربها في نقطة مريحة أمام جسمك.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3><span class="step-num">4</span>تطوير الإرسال</h3>
+            <p class="small-note">
+              تدرّب على الرمي العمودي المستقيم للكرة قبل تنويع السرعة أو الدوران (Topspin / Backspin) مع الالتزام بقانون الرمي 16 سم.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3><span class="step-num">5</span>حركة القدمين (Footwork)</h3>
+            <p class="small-note">
+              لا تعتمد على مدّ الذراع فقط؛ حرّك قدميك بخطوات قصيرة وسريعة لتضع جسمك في وضعية مريحة خلف الكرة.
+            </p>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3><span class="step-num">6</span>أخطاء شائعة وتصحيحها</h3>
+            <p class="small-note">
+              تجنّب ضرب الكرة بعشوائية وبأقصى قوة منذ البداية، ولا تلمس الطاولة باليد الحرة عند فقدان التوازن.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎬 فيديوهات تعليم تنس الطاولة للمبتدئين</h2>
+        <p class="small-note">
+          دروس فيديو حركية واقعية خاصة بتنس الطاولة فقط لتشغيلها مباشرة بنقرة واحدة مع تحكم بالسرعة.
+        </p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="player-stage">
+              <canvas id="vidCanvas1" width="560" height="315"></canvas>
+              <div class="vid-progress-track"><div class="vid-progress-bar" id="vidProg1"></div></div>
+            </div>
+            <div>
+              <h3 class="video-title">1. مسكة المضرب والضربة الأمامية</h3>
+              <p class="video-desc">وقفة الاستعداد وتوجيه الضربة الأمامية بدقة فوق الطاولة.</p>
+            </div>
+            <div id="vidCaption1" class="step-caption">جاهز للتشغيل — اضغط تشغيل لعرض الحركة</div>
+            <div class="player-controls">
+              <button class="primary" type="button" id="toggleVid1" onclick="toggleBuiltInVideo(1)">▶ تشغيل</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="speed-mini-btn" type="button" id="speedVid1" onclick="cycleVideoSpeed(1)" title="تغيير سرعة العرض">1x</button>
+                <button class="secondary" type="button" onclick="restartBuiltInVideo(1)">↻ إعادة</button>
+              </div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="player-stage">
+              <canvas id="vidCanvas2" width="560" height="315"></canvas>
+              <div class="vid-progress-track"><div class="vid-progress-bar" id="vidProg2"></div></div>
+            </div>
+            <div>
+              <h3 class="video-title">2. رمي الإرسال العمودي (16 سم)</h3>
+              <p class="video-desc">رمي الكرة عمودياً من راحة اليد المفتوحة وارتدادها القانوني.</p>
+            </div>
+            <div id="vidCaption2" class="step-caption">جاهز للتشغيل — اضغط تشغيل لعرض الحركة</div>
+            <div class="player-controls">
+              <button class="primary" type="button" id="toggleVid2" onclick="toggleBuiltInVideo(2)">▶ تشغيل</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="speed-mini-btn" type="button" id="speedVid2" onclick="cycleVideoSpeed(2)" title="تغيير سرعة العرض">1x</button>
+                <button class="secondary" type="button" onclick="restartBuiltInVideo(2)">↻ إعادة</button>
+              </div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="player-stage">
+              <canvas id="vidCanvas4" width="560" height="315"></canvas>
+              <div class="vid-progress-track"><div class="vid-progress-bar" id="vidProg4"></div></div>
+            </div>
+            <div>
+              <h3 class="video-title">3. الضربة الخلفية وحركة القدمين</h3>
+              <p class="video-desc">تحريك القدمين بخطوات قصيرة والرد بثبات بالضربة الخلفية.</p>
+            </div>
+            <div id="vidCaption4" class="step-caption">جاهز للتشغيل — اضغط تشغيل لعرض الحركة</div>
+            <div class="player-controls">
+              <button class="primary" type="button" id="toggleVid4" onclick="toggleBuiltInVideo(4)">▶ تشغيل</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="speed-mini-btn" type="button" id="speedVid4" onclick="cycleVideoSpeed(4)" title="تغيير سرعة العرض">1x</button>
+                <button class="secondary" type="button" onclick="restartBuiltInVideo(4)">↻ إعادة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tt-score" class="panel">
+      <div class="card">
+        <h2>لوحة تسجيل نقاط شوط تنس الطاولة</h2>
+        <p class="small-note">يمكنك تعديل اسم كل لاعب مباشرة من خانة الاسم في أي وقت.</p>
+        <div class="scoreboard">
+          <div class="player-box">
+            <div id="serverP1" class="server-pill">الإرسال الآن</div>
+            <input type="text" id="nameP1Input" class="name-edit-input" value="اللاعب 1" aria-label="اسم اللاعب 1" oninput="updatePlayerNames()" />
+            <div id="scoreP1" class="score-num">0</div>
+            <div class="btn-row" style="justify-content: center;">
+              <button class="primary" type="button" onclick="addPoint(1)">+ نقطة</button>
+              <button class="secondary" type="button" onclick="addPoint(1, -1)">-1</button>
+            </div>
+          </div>
+
+          <div class="player-box">
+            <div id="serverP2" class="server-pill muted-pill">في الانتظار</div>
+            <input type="text" id="nameP2Input" class="name-edit-input" value="اللاعب 2" aria-label="اسم اللاعب 2" oninput="updatePlayerNames()" />
+            <div id="scoreP2" class="score-num">0</div>
+            <div class="btn-row" style="justify-content: center;">
+              <button class="primary" type="button" onclick="addPoint(2)">+ نقطة</button>
+              <button class="secondary" type="button" onclick="addPoint(2, -1)">-1</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; text-align: center;">
+          <div id="matchStatus" style="font-weight: 700; margin-bottom: 10px;"></div>
+          <button class="secondary" type="button" onclick="resetMatch()">إعادة ضبط الشوط (0 - 0)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏆 تنظيم دوري تنس الطاولة</h2>
+        <p class="small-note">أدخل أسماء اللاعبين أو الفرق (مفصولة بفاصلة أو كل اسم في سطر) لتوليد جدول المباريات وترتيب النقاط تلقائياً.</p>
+        <label for="ttLeaguePlayersInput">أسماء المشاركين في الدوري (3 لاعبين أو أكثر):</label>
+        <textarea id="ttLeaguePlayersInput" style="min-height: 75px;">أمير, أحمد, عمر, رامي</textarea>
+        <div class="btn-row">
+          <button class="primary" type="button" onclick="buildLeague('tt')">توليد جدول الدوري</button>
+          <button class="secondary" type="button" onclick="clearLeague('tt')">مسح الدوري</button>
+        </div>
+        <div id="ttLeagueContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== أقسام الكرة الطائرة ==================== -->
+    <section id="vb-rules" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. نظام النقاط والأشواط (Rally Point)</h2>
+          <ul class="clean-list">
+            <li>يتكون كل فريق في الملعب من <strong>6 لاعبين</strong> أساسيين (3 في الصف الأمامي و3 في الصف الخلفي).</li>
+            <li>تُحسم المباراة بنظام الأفضل من <strong>5 أشواط</strong> (أول فريق يفوز بـ 3 أشواط).</li>
+            <li>يُفاز بالشوط الأول إلى الرابع عند الوصول إلى <strong>25 نقطة</strong> بشرط التقدم بفارق <strong>نقطتين</strong> على الأقل (مثل 26–24).</li>
+            <li>في حال التعادل 2–2 في الأشواط، يُلعب <strong>الشوط الخامس الفاصل</strong> من <strong>15 نقطة</strong> بفارق نقطتين أيضاً.</li>
+            <li>كل خطأ يرتكبه فريق يمنح الفريق المنافس نقطة وحق الإرسال مباشرة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>2. قواعد اللمسات الثلاث ولمس الكرة</h2>
+          <ul class="clean-list">
+            <li>يُسمح لكل فريق بحد أقصى <strong>3 لمسات</strong> لإعادة الكرة فوق الشبكة إلى ملعب المنافس.</li>
+            <li><strong>ضربة الصد (Block)</strong> فوق الشبكة لا تُحسب ضمن اللمسات الثلاث؛ ويمكن للاعب الصد لمس الكرة مباشرة بعد الصد.</li>
+            <li>يُمنع على نفس اللاعب لمس الكرة <strong>مرتين متتاليتين</strong> (إلا بعد الصد مباشرة).</li>
+            <li>يُسمح بلمس الكرة بأي جزء من الجسم (بما في ذلك القدم)، بشرط أن تُضرب بوضوح ولا تُمسك أو تُحمل أو تُرمى.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>3. قوانين الشبكة وخط المنتصف</h2>
+          <ul class="clean-list">
+            <li><strong>أبعاد الملعب:</strong> 18 متراً طولاً × 9 أمتار عرضاً، مقسوم بخط منتصف إلى نصفين (9م × 9م).</li>
+            <li><strong>ارتفاع الشبكة الرسمي:</strong> <strong>2.43 م</strong> للرجال و<strong>2.24 م</strong> للسيدات.</li>
+            <li>يُمنع لمس الشريط العلوي للشبكة أو أي جزء منها أثناء محاولة لعب الكرة (يُحتسب خطأ نقطة للمنافس).</li>
+            <li>يمكن للكرة أن تلمس الشبكة أثناء الإرسال أو اللعب وتعبر إلى ملعب الخصم وتُعد الكرة صحيحة ومستمرة.</li>
+            <li>تجاوز خط المنتصف بالقدم بالكامل إلى ملعب الخصم يُعد خطأ، أما بقاء جزء من القدم على الخط فمسموح ما لم يعق المنافس.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>4. أخطاء شائعة واللاعب الحر (Libero)</h2>
+          <ul class="clean-list">
+            <li><strong>خطأ الحمل (Lift / Carry):</strong> استقرار الكرة أو رفعها براحة اليد المفتوحة ببطء بدل ضربها بلمسة سريعة.</li>
+            <li><strong>اللمس المزدوج (Double Contact):</strong> ضرب الكرة بيدين غير متزامنتين أثناء التمرير العلوي (الإعداد).</li>
+            <li><strong>اللاعب الحر (الليبرو):</strong> يرتدي قميصاً بلون مختلف، متخصص في الدفاع والاستقبال في الصف الخلفي، ولا يحق له الإرسال أو الصد أو الهجوم فوق مستوى الشبكة.</li>
+            <li><strong>خطأ الإرسال:</strong> لمس خط النهاية بالقدم أثناء القفز أو الضرب في الإرسال (Foot Fault)، أو تأخير الإرسال لأكثر من 8 ثوانٍ بعد صافرة الحكم.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>5. التبديلات والوقت المستقطع والخط الهجومي (3-Meter Line)</h2>
+          <ul class="clean-list">
+            <li>يُسمح لكل فريق بطلب <strong>وقتين مستقطعين (Time-outs)</strong> في كل شوط، مدة كل منهما <strong>30 ثانية</strong>.</li>
+            <li>يُسمح بحد أقصى <strong>6 تبديلات</strong> للاعبين في الشوط الواحد لكل فريق.</li>
+            <li>لاعبو <strong>الصف الخلفي</strong> لا يحق لهم إكمال ضربة هجومية من داخل المنطقة الأمامية إذا كانت الكرة أعلى من حافة الشبكة بالكامل؛ ويمكنهم الهجوم من خلف خط الثلاثة أمتار بشرط الإقلاع من خلف الخط.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>6. الإرسال الصحيح وخطأ التمركز والدوران</h2>
+          <ul class="clean-list">
+            <li>يجب ضرب الكرة بيد واحدة أو بذراع واحدة بعد رميها أو تركها من اليد دون أن تُمسك أو تُحمل، ومن خلف خط النهاية بالكامل.</li>
+            <li>إذا خالف فريق ترتيب الدوران لحظة ضرب الإرسال، يُحتسب <strong>خطأ دوران</strong> ويخسر النقطة والإرسال وتُصحح المراكز.</li>
+            <li>لا يُسمح بصد الإرسال القادم من الفريق المنافس مباشرة فوق الشبكة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="vb-how" class="panel">
+      <div class="card">
+        <h2>🏐 طريقة لعب الكرة الطائرة ونظام الدوران (Rotation)</h2>
+        <p class="small-note">
+          يعتمد لعب الكرة الطائرة على التعاون السريع في 3 لمسات متتالية: <strong>استقبال (تمرير سفلي) ⬅️ إعداد (تمرير علوي) ⬅️ ضربة ساحقة (Spike)</strong>.
+        </p>
+
+        <div class="net-banner">═══════ الشبكة (NET) ═══════</div>
+        <div class="court-grid" aria-label="مراكز اللاعبين الستة في ملعب الكرة الطائرة">
+          <div class="pos-cell">
+            <strong>مركز 4 (أمامي أيسر)</strong>
+            ضارب خارجي (Outside Hitter) وصد
+          </div>
+          <div class="pos-cell">
+            <strong>مركز 3 (أمامي أوسط)</strong>
+            حائط صد أوسط (Middle Blocker)
+          </div>
+          <div class="pos-cell">
+            <strong>مركز 2 (أمامي أيمن)</strong>
+            مُعدّ أو ضارب مقابل (Opposite)
+          </div>
+          <div class="pos-cell">
+            <strong>مركز 5 (خلفي أيسر)</strong>
+            دفاع واستقبال (ليبرو / مدافع)
+          </div>
+          <div class="pos-cell">
+            <strong>مركز 6 (خلفي أوسط)</strong>
+            تغطية عمق الملعب والدفاع
+          </div>
+          <div class="pos-cell">
+            <strong>مركز 1 (خلفي أيمن)</strong>
+            مركز الإرسال (Server)
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card" style="margin-bottom: 0;">
+            <h3>كيف يتم الدوران (Rotation)؟</h3>
+            <ul class="clean-list">
+              <li>عندما يفوز الفريق المستقبل بنقطة ويستعيد الإرسال من الخصم، يدور جميع لاعبيه الستة <strong>مركزاً واحداً باتجاه عقارب الساعة</strong>.</li>
+              <li>اللاعب الذي كان في <strong>مركز 2</strong> ينتقل إلى <strong>مركز 1</strong> ليقوم بالإرسال.</li>
+              <li>لا يحدث دوران عندما يواصل نفس الفريق الفوز بالنقاط المتتالية أثناء إرساله.</li>
+              <li>يجب أن يلتزم اللاعبون بترتيب مراكزهم لحظة ضرب الإرسال، وبعدها يمكنهم التحرك بحرية داخل الملعب.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3>المهارات الأساسية الأربع في اللعب</h3>
+            <ul class="clean-list">
+              <li><strong>1. الإرسال (Serve):</strong> إرسال من أسفل للمبتدئين أو إرسال علوي/طائر من خلف خط النهاية لبدء النقطة.</li>
+              <li><strong>2. الاستقبال/التمرير السفلي (Bump / Pass):</strong> ضم الساعدين معاً وامتصاص قوة الكرة القادمة لتوجيهها بدقة نحو المُعدّ.</li>
+              <li><strong>3. الإعداد (Set):</strong> تمرير الكرة بأطراف الأصابع فوق الرأس لرفعها بشكل مثالي للمهاجم.</li>
+              <li><strong>4. الضرب الساحق والصد (Spike & Block):</strong> القفز قرب الشبكة لضرب الكرة بقوة في ملعب الخصم، أو القفز لصد هجوم المنافس.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎬 فيديوهات تعليم الكرة الطائرة للمبتدئين</h2>
+        <p class="small-note">
+          دروس فيديو حركية واقعية خاصة بالكرة الطائرة فقط لتوضيح التمرير، الإعداد والضربة الساحقة، وحائط الصد والدفاع.
+        </p>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="player-stage">
+              <canvas id="vidCanvas3" width="560" height="315"></canvas>
+              <div class="vid-progress-track"><div class="vid-progress-bar" id="vidProg3"></div></div>
+            </div>
+            <div>
+              <h3 class="video-title">1. التمرير السفلي والدوران</h3>
+              <p class="video-desc">استقبال الكرة بالساعدين وتوجيهها فوق الشبكة وتناوب المراكز.</p>
+            </div>
+            <div id="vidCaption3" class="step-caption">جاهز للتشغيل — اضغط تشغيل لعرض الحركة</div>
+            <div class="player-controls">
+              <button class="primary" type="button" id="toggleVid3" onclick="toggleBuiltInVideo(3)">▶ تشغيل</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="speed-mini-btn" type="button" id="speedVid3" onclick="cycleVideoSpeed(3)" title="تغيير سرعة العرض">1x</button>
+                <button class="secondary" type="button" onclick="restartBuiltInVideo(3)">↻ إعادة</button>
+              </div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="player-stage">
+              <canvas id="vidCanvas5" width="560" height="315"></canvas>
+              <div class="vid-progress-track"><div class="vid-progress-bar" id="vidProg5"></div></div>
+            </div>
+            <div>
+              <h3 class="video-title">2. الإعداد والضربة الساحقة</h3>
+              <p class="video-desc">رفع الكرة وتوقيت القفز لضربها للأسفل في ملعب الخصم.</p>
+            </div>
+            <div id="vidCaption5" class="step-caption">جاهز للتشغيل — اضغط تشغيل لعرض الحركة</div>
+            <div class="player-controls">
+              <button class="primary" type="button" id="toggleVid5" onclick="toggleBuiltInVideo(5)">▶ تشغيل</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="speed-mini-btn" type="button" id="speedVid5" onclick="cycleVideoSpeed(5)" title="تغيير سرعة العرض">1x</button>
+                <button class="secondary" type="button" onclick="restartBuiltInVideo(5)">↻ إعادة</button>
+              </div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="player-stage">
+              <canvas id="vidCanvas6" width="560" height="315"></canvas>
+              <div class="vid-progress-track"><div class="vid-progress-bar" id="vidProg6"></div></div>
+            </div>
+            <div>
+              <h3 class="video-title">3. حائط الصد والدفاع الخلفي</h3>
+              <p class="video-desc">تشكيل حائط الصد بأذرع مرتفعة وتغطية الخط الخلفي.</p>
+            </div>
+            <div id="vidCaption6" class="step-caption">جاهز للتشغيل — اضغط تشغيل لعرض الحركة</div>
+            <div class="player-controls">
+              <button class="primary" type="button" id="toggleVid6" onclick="toggleBuiltInVideo(6)">▶ تشغيل</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button class="speed-mini-btn" type="button" id="speedVid6" onclick="cycleVideoSpeed(6)" title="تغيير سرعة العرض">1x</button>
+                <button class="secondary" type="button" onclick="restartBuiltInVideo(6)">↻ إعادة</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vb-referee" class="panel">
+      <div class="card">
+        <h2>🤖 مساعد الذكاء الاصطناعي — الكرة الطائرة</h2>
+        <p class="small-note">
+          اسأل المساعد عن أي حالة تحكيمية أو خطة لعب أو قانون في الكرة الطائرة وفق قواعد الاتحاد الدولي (FIVB) — يستخدم مفتاح Gemini API المحفوظ أو المحرك الداخلي الاحتياطي.
+        </p>
+
+        <div class="assistant-mode-bar" role="group" aria-label="نمط مساعد الطائرة">
+          <button class="mode-pill-btn active" type="button" data-vb-mode="judge">⚖️ تحكيم موقف</button>
+          <button class="mode-pill-btn" type="button" data-vb-mode="coach">🏐 تدريب وتمركز</button>
+          <button class="mode-pill-btn" type="button" data-vb-mode="explain">📘 شرح قانون</button>
+        </div>
+
+        <label for="vbIncidentInput">اشرح الحالة أو اكتب سؤالك في الكرة الطائرة:</label>
+        <textarea
+          id="vbIncidentInput"
+          placeholder="مثال: قام اللاعب بصد الكرة فوق الشبكة ثم لمسها مرة ثانية مباشرة ليمررها لزميله، هل يُحتسب خطأ لمس مزدوج؟"
+        ></textarea>
+
+        <div class="small-note">أمثلة سريعة في الكرة الطائرة:</div>
+        <div class="chips">
+          <button class="chip vb-chip" type="button" data-sample="صدّ اللاعب الكرة فوق الشبكة ثم لمسها مباشرة مرة ثانية، هل يُحتسب خطأ؟">اللمس بعد الصد (Block)</button>
+          <button class="chip vb-chip" type="button" data-sample="أثناء الإرسال لمست الكرة الشبكة وعبرت إلى ملعب الفريق المنافس، ما الحكم؟">لمس الشبكة في الإرسال</button>
+          <button class="chip vb-chip" type="button" data-sample="لمس المهاجم الشريط العلوي للشبكة بيده أثناء الضربة الساحقة، ما القرار؟">لمس الشبكة أثناء الهجوم</button>
+          <button class="chip vb-chip" type="button" data-sample="داس المرسل على خط النهاية بقدمه لحظة ضرب الكرة في الإرسال، ما الحكم؟">الدوس على الخط في الإرسال</button>
+          <button class="chip vb-chip" type="button" data-sample="اللاعب الحر (الليبرو) قفز وضرب كرة أعلى من مستوى الشبكة إلى ملعب الخصم، هل صحيح؟">هجوم اللاعب الحر (الليبرو)</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="vbJudgeBtn" type="button">اسأل مساعد الطائرة الآن</button>
+          <button class="secondary" id="vbResetBtn" type="button">مسح النص</button>
+        </div>
+
+        <div id="vbVerdictContainer"></div>
+      </div>
+    </section>
+
+    <section id="vb-score" class="panel">
+      <div class="card">
+        <h2>🔢 عدّاد أشواط ونقاط الكرة الطائرة</h2>
+        <p class="small-note">الشوط من 25 نقطة (والخامس الفاصل من 15 نقطة) بفارق نقطتين على الأقل — ويمكنك تعديل اسم كل فريق مباشرة.</p>
+
+        <div class="btn-row" style="justify-content: center; margin-bottom: 14px;">
+          <button class="secondary" id="vbSetModeBtn" type="button" onclick="toggleVbTarget()">نظام الشوط الحالي: عادي (25 نقطة)</button>
+        </div>
+
+        <div class="scoreboard">
+          <div class="player-box">
+            <div id="vbServerA" class="server-pill">الإرسال مع الفريق أ</div>
+            <input type="text" id="nameTeamAInput" class="name-edit-input" value="الفريق أ" aria-label="اسم الفريق أ" oninput="updateTeamNames()" />
+            <div id="vbScoreA" class="score-num">0</div>
+            <div class="btn-row" style="justify-content: center;">
+              <button class="primary" type="button" onclick="addVbPoint('A', 1)">+ نقطة</button>
+              <button class="secondary" type="button" onclick="addVbPoint('A', -1)">-1</button>
+            </div>
+          </div>
+
+          <div class="player-box">
+            <div id="vbServerB" class="server-pill muted-pill">مستقبل</div>
+            <input type="text" id="nameTeamBInput" class="name-edit-input" value="الفريق ب" aria-label="اسم الفريق ب" oninput="updateTeamNames()" />
+            <div id="vbScoreB" class="score-num">0</div>
+            <div class="btn-row" style="justify-content: center;">
+              <button class="primary" type="button" onclick="addVbPoint('B', 1)">+ نقطة</button>
+              <button class="secondary" type="button" onclick="addVbPoint('B', -1)">-1</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; text-align: center;">
+          <div id="vbMatchStatus" style="font-weight: 700; margin-bottom: 10px;"></div>
+          <button class="secondary" type="button" onclick="resetVbMatch()">إعادة ضبط الشوط (0 - 0)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏆 تنظيم دوري الكرة الطائرة</h2>
+        <p class="small-note">أدخل أسماء الفرق المشاركة لتوليد مواجهات الدوري وجدول الترتيب تلقائياً.</p>
+        <label for="vbLeaguePlayersInput">أسماء الفرق المشاركة في الدوري (3 فرق أو أكثر):</label>
+        <textarea id="vbLeaguePlayersInput" style="min-height: 75px;">النسور, الصقور, الفرسان, الأبطال</textarea>
+        <div class="btn-row">
+          <button class="primary" type="button" onclick="buildLeague('vb')">توليد جدول الدوري</button>
+          <button class="secondary" type="button" onclick="clearLeague('vb')">مسح الدوري</button>
+        </div>
+        <div id="vbLeagueContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentSport = "tt";
+    let ttMode = "judge";
+    let vbMode = "judge";
+
+    function switchSport(sport) {
+      currentSport = sport;
+      const header = document.getElementById("mainHeader");
+      const title = document.getElementById("headerTitle");
+      const subtitle = document.getElementById("headerSubtitle");
+      const tabsTT = document.getElementById("tabsTT");
+      const tabsVB = document.getElementById("tabsVB");
+      const btnTT = document.getElementById("btnSportTT");
+      const btnVB = document.getElementById("btnSportVB");
+
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+
+      if (sport === "tt") {
+        header.classList.remove("vb-theme");
+        title.textContent = "🏓 حكم ومعلّم تنس الطاولة";
+        subtitle.textContent = "قوانين رسمية مبسطة، ذكاء مكاني وزوايا الطاولة، تعليم المبتدئين، ومساعد ذكاء اصطناعي";
+        tabsTT.style.display = "flex";
+        tabsVB.style.display = "none";
+        btnTT.classList.add("active");
+        btnVB.classList.remove("active");
+        activateTabInNav(tabsTT, "tt-referee");
+      } else {
+        header.classList.add("vb-theme");
+        title.textContent = "🏐 حكم ومعلّم الكرة الطائرة";
+        subtitle.textContent = "قوانين الاتحاد الدولي، نظام الدوران والمراكز الستة، طريقة اللعب، ومساعد ذكاء اصطناعي";
+        tabsTT.style.display = "none";
+        tabsVB.style.display = "flex";
+        btnVB.classList.add("active");
+        btnTT.classList.remove("active");
+        activateTabInNav(tabsVB, "vb-rules");
+      }
+    }
+
+    function activateTabInNav(navEl, targetId) {
+      navEl.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === targetId);
+      });
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById(targetId).classList.add("active");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateTabInNav(btn.parentElement, btn.dataset.tab);
+      });
+    });
+
+    // تبديل أنماط المساعد
+    document.querySelectorAll("[data-tt-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ttMode = btn.dataset.ttMode;
+        document.querySelectorAll("[data-tt-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.querySelectorAll("[data-vb-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        vbMode = btn.dataset.vbMode;
+        document.querySelectorAll("[data-vb-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    // إدارة مفتاح Gemini API وحمايته محلياً مع قفل ومنع التعديل المباشر
+    const STORAGE_KEY = "tt_referee_gemini_key";
+    const MODEL_STORAGE_KEY = "tt_referee_gemini_model";
+    const LOCK_STORAGE_KEY = "tt_referee_gemini_locked";
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const modelInput = document.getElementById("modelInput");
+    const keyStatus = document.getElementById("keyStatus");
+    const apiFormArea = document.getElementById("apiFormArea");
+    const lockedKeyArea = document.getElementById("lockedKeyArea");
+    const lockedSummaryText = document.getElementById("lockedSummaryText");
+
+    let memoryLockedKey = "";
+
+    function applyLockState(isLocked, keyValue = "") {
+      if (isLocked && keyValue) {
+        memoryLockedKey = keyValue;
+        apiKeyInput.value = "";
+        apiKeyInput.disabled = true;
+        apiKeyInput.readOnly = true;
+        apiKeyInput.classList.add("key-locked");
+        modelInput.disabled = true;
+        apiFormArea.style.display = "none";
+        lockedKeyArea.style.display = "block";
+        const activeModel = localStorage.getItem(MODEL_STORAGE_KEY) || modelInput.value;
+        lockedSummaryText.textContent = `🔒 المفتاح مقفل ومحمي من التعديل في الواجهة (النموذج: ${activeModel}).`;
+      } else {
+        memoryLockedKey = "";
+        apiKeyInput.disabled = false;
+        apiKeyInput.readOnly = false;
+        apiKeyInput.classList.remove("key-locked");
+        modelInput.disabled = false;
+        apiFormArea.style.display = "block";
+        lockedKeyArea.style.display = "none";
+      }
+    }
+
+    function getEffectiveApiKey() {
+      if (memoryLockedKey) return memoryLockedKey;
+      const fromInput = apiKeyInput.value.trim();
+      if (fromInput) return fromInput;
+      return (localStorage.getItem(STORAGE_KEY) || "").trim();
+    }
+
+    const savedKey = (localStorage.getItem(STORAGE_KEY) || "").trim();
+    const savedModel = localStorage.getItem(MODEL_STORAGE_KEY);
+    const savedLock = localStorage.getItem(LOCK_STORAGE_KEY) === "1";
+
+    if (savedModel) {
+      modelInput.value = savedModel;
+    }
+
+    if (savedKey) {
+      if (savedLock) {
+        applyLockState(true, savedKey);
+      } else {
+        apiKeyInput.value = savedKey;
+        keyStatus.textContent = "المفتاح محفوظ محلياً في هذا المتصفح.";
+        keyStatus.className = "status-ok";
+      }
+    }
+
+    document.getElementById("saveKeyBtn").addEventListener("click", () => {
+      const val = apiKeyInput.value.trim();
+      if (!val) {
+        keyStatus.textContent = "أدخل مفتاح API أولاً لحفظه وقلفه.";
+        keyStatus.className = "small-note";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      localStorage.setItem(MODEL_STORAGE_KEY, modelInput.value);
+      localStorage.setItem(LOCK_STORAGE_KEY, "1");
+      applyLockState(true, val);
+      keyStatus.textContent = "";
+    });
+
+    document.getElementById("unlockKeyBtn").addEventListener("click", () => {
+      const currentKey = getEffectiveApiKey();
+      localStorage.setItem(LOCK_STORAGE_KEY, "0");
+      applyLockState(false, "");
+      if (currentKey) {
+        apiKeyInput.value = currentKey;
+      }
+      keyStatus.textContent = "تم إلغاء القفل؛ يمكنك الآن التعديل أو المسح.";
+      keyStatus.className = "small-note";
+    });
+
+    document.getElementById("clearKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LOCK_STORAGE_KEY);
+      applyLockState(false, "");
+      apiKeyInput.value = "";
+      keyStatus.textContent = "تم مسح المفتاح المحفوظ.";
+      keyStatus.className = "small-note";
+    });
+
+    // أمثلة سريعة
+    const incidentInput = document.getElementById("incidentInput");
+    document.querySelectorAll(".tt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        incidentInput.value = chip.dataset.sample;
+        incidentInput.focus();
+      });
+    });
+
+    document.getElementById("resetIncidentBtn").addEventListener("click", () => {
+      incidentInput.value = "";
+      document.getElementById("verdictContainer").innerHTML = "";
+    });
+
+    const vbIncidentInput = document.getElementById("vbIncidentInput");
+    document.querySelectorAll(".vb-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        vbIncidentInput.value = chip.dataset.sample;
+        vbIncidentInput.focus();
+      });
+    });
+
+    document.getElementById("vbResetBtn").addEventListener("click", () => {
+      vbIncidentInput.value = "";
+      document.getElementById("vbVerdictContainer").innerHTML = "";
+    });
+
+    // محرك تحكيم ومساعدة محلي لتنس الطاولة
+    function localTTRefereeFallback(text, mode) {
+      const t = text.toLowerCase();
+
+      if (mode === "coach" || t.includes("تمرين") || t.includes("أحسّن") || t.includes("مبتدئ")) {
+        return {
+          verdict: "خطة تدريب سريعة لتنس الطاولة",
+          explanation: "ركّز على الوقفة المتزنة مع ثني الركبتين قليلاً، وتمرير 50 كرة متتالية بالضربة الأمامية بسرعة متوسطة مع متابعة نقطة ملامسة الكرة للمضرب أمام الجسم.",
+          tip: "تجنّب القوة المفرطة في البداية؛ الثبات والتوجيه الدقيق هما أساس التطور السريع."
+        };
+      }
+
+      if (t.includes("إرسال") && (t.includes("شبكة") || t.includes("الشبكة"))) {
+        return {
+          verdict: "إعادة النقطة (Let)",
+          explanation: "إذا لمست الكرة أثناء الإرسال مجموعة الشبكة ثم عبرت إلى ملعب المستقبل بشكل قانوني، تُعاد النقطة دون احتساب خطأ أو نقطة لأي لاعب.",
+          tip: "تأكد من رمي الكرة عمودياً بوضوح في كل إرسال جديد."
+        };
+      }
+
+      if (t.includes("زوجي") || t.includes("الأيسر") || t.includes("قطري")) {
+        return {
+          verdict: "خطأ إرسال في الزوجي — نقطة للمستقبلين",
+          explanation: "في مباريات الزوجي، يجب أن تلمس الكرة النصف الأيمن لملعب المرسل أولاً ثم تعبر قطرياً لتلمس النصف الأيمن لملعب المستقبل.",
+          tip: "انتبه لخط المنتصف الأبيض المرسوم على الطاولة والمخصص لتحديد مربعات الإرسال في الزوجي."
+        };
+      }
+
+      if (t.includes("حافة") || t.includes("طرف الطاولة")) {
+        return {
+          verdict: "نقطة صحيحة إذا كانت على السطح العلوي",
+          explanation: "السطح العلوي للطاولة (بما في ذلك حافتها العلوية) يُعد ضمن منطقة اللعب القانونية، بينما الجوانب السفلية للطاولة لا تُحتسب.",
+          tip: "راقب مسار الكرة بدقة ولا تتوقف عن اللعب لمجرد أن الكرة لامست الطرف العلوي."
+        };
+      }
+
+      if (t.includes("10-10") || t.includes("10") || t.includes("فارق")) {
+        return {
+          verdict: "لا يُحسم الشوط بنقطة واحدة عند 10–10",
+          explanation: "عند التعادل 10–10، يفوز بالشوط اللاعب الذي يسبق منافسه بفارق نقطتين (مثل 12–10)، ويُتبادل الإرسال نقطة بنقطة.",
+          tip: "حافظ على هدوئك في نقاط الحسم وركّز على إرسال منضبط واستقبال آمن."
+        };
+      }
+
+      if (t.includes("يدي الحرة") || t.includes("اليد الحرة") || t.includes("بيدي")) {
+        return {
+          verdict: "نقطة للمنافس (خطأ لمس الطاولة)",
+          explanation: "يخسر اللاعب النقطة إذا لمس سطح الطاولة بيده الحرة أثناء مجرى النقطة.",
+          tip: "أبقِ يدك الحرة بعيدة عن سطح الطاولة وحافظ على توازنك أثناء الضرب."
+        };
+      }
+
+      return {
+        verdict: "إجابة المساعد الداخلي لتنس الطاولة",
+        explanation: "يُحسم القرار وفق القوانين بناءً على صحة الإرسال (الرمي 16 سم واليد المفتوحة)، ملامسة السطح العلوي للطاولة، وعدم ملامسة الطاولة باليد الحرة.",
+        tip: "أدخل مفتاح Gemini API أعلاه للحصول على إجابة مخصصة ومفصلة لأي سؤال."
+      };
+    }
+
+    // محرك تحكيم ومساعدة محلي للكرة الطائرة
+    function localVBRefereeFallback(text, mode) {
+      const t = text.toLowerCase();
+
+      if (mode === "coach" || t.includes("تمرين") || t.includes("دوران") || t.includes("استقبال")) {
+        return {
+          verdict: "إرشاد تدريبي وتكتيكي في الكرة الطائرة",
+          explanation: "عند استعادة الإرسال يدور الفريق مع عقارب الساعة (اللاعب في مركز 2 يذهب لمركز 1 للإرسال)، ومع الكرة الأولى يُفضّل تمرير سفلي متزن نحو المُعدّ لتهيئة هجوم منظم.",
+          tip: "ثبّت الساعدين واستخدم حركة الركبتين لتوجيه الكرة بدل تأرجح الذراعين بعشوائية."
+        };
+      }
+
+      if (t.includes("صد") || t.includes("block")) {
+        return {
+          verdict: "لعب صحيح ومستمر (لا يُحتسب خطأ)",
+          explanation: "ضربة الصد (Block) لا تُحتسب ضمن لمسات الفريق الثلاث، ويحق للاعب الصد لمس الكرة مباشرة بعد الصد وتُحتسب تلك اللمسة كأولى اللمسات الثلاث للفريق.",
+          tip: "يجب أن تكون اليدان فوق مستوى الشبكة أثناء الصد لكي يُعتبر صدّاً قانونياً."
+        };
+      }
+
+      if (t.includes("إرسال") && (t.includes("شبكة") || t.includes("الشبكة"))) {
+        return {
+          verdict: "إرسال صحيح واللعب مستمر (نقطة مستمرة)",
+          explanation: "في الكرة الطائرة، إذا لمست الكرة الشبكة أثناء الإرسال وعبرت إلى ملعب الفريق المنافس داخل حدود الملعب، يُعد الإرسال صحيحاً ولا يُعاد.",
+          tip: "على الفريق المستقبل البقاء مستعداً دائماً حتى لو لامست الكرة الشريط العلوي للشبكة."
+        };
+      }
+
+      if (t.includes("لمس الشبكة") || t.includes("الشريط العلوي")) {
+        return {
+          verdict: "خطأ لمس الشبكة — نقطة للفريق المنافس",
+          explanation: "لمس اللاعب للشريط العلوي للشبكة أو لأي جزء منها أثناء محاولة لعب الكرة يُعد خطأً مباشراً يمنح الخصم نقطة وحق الإرسال.",
+          tip: "تحكّم في مسافة قفزك وهبوطك بعيداً عن الشبكة بعد الضرب أو الصد."
+        };
+      }
+
+      if (t.includes("خط النهاية") || t.includes("داس") || t.includes("الخط")) {
+        return {
+          verdict: "خطأ قدم في الإرسال (Foot Fault) — نقطة للمنافس",
+          explanation: "يجب ألا تلمس قدم المرسل خط النهاية أو أرض الملعب لحظة ضرب الكرة في الإرسال (يُسمح بالهبوط داخل الملعب بعد ضرب الكرة في الإرسال بالقفز).",
+          tip: "قف على بُعد خطوة قصيرة خلف خط النهاية قبل بدء الإرسال."
+        };
+      }
+
+      if (t.includes("ليبرو") || t.includes("الحر")) {
+        return {
+          verdict: "خطأ هجوم للاعب الحر — نقطة للمنافس",
+          explanation: "لا يُسمح للاعب الحر (الليبرو) بإكمال ضربة هجومية إلى ملعب الخصم إذا كانت الكرة بالكامل أعلى من الحافة العلوية للشبكة لحظة اللمس.",
+          tip: "دور الليبرو يقتصر على الدفاع والاستقبال والتمرير من المنطقة الخلفية."
+        };
+      }
+
+      return {
+        verdict: "إجابة المساعد الداخلي للكرة الطائرة",
+        explanation: "تعتمد أحكام الكرة الطائرة على حد اللمسات الثلاث (بعد الصد)، عدم لمس الشبكة أثناء اللعب، وعدم حمل الكرة أو لمسها مرتين متتاليتين.",
+        tip: "أدخل مفتاح Gemini API لتحليل الحالات المركبة حسب قوانين الاتحاد الدولي FIVB."
+      };
+    }
+
+    // استخراج JSON بأمان من رد النموذج حتى لو احتوى على أسطر أو نصوص إضافية
+    function extractJsonObject(rawText) {
+      const trimmed = (rawText || "").trim();
+      try {
+        return JSON.parse(trimmed);
+      } catch (_) {
+        const start = trimmed.indexOf("{");
+        const end = trimmed.lastIndexOf("}");
+        if (start !== -1 && end !== -1 && end > start) {
+          return JSON.parse(trimmed.slice(start, end + 1));
+        }
+        return {
+          verdict: "رد المساعد الذكي",
+          explanation: trimmed || "لم يتم استلام نص واضح من النموذج.",
+          tip: "جرّب صياغة السؤال بشكل أوضح أو تحقق من صلاحية مفتاح API."
+        };
+      }
+    }
+
+    async function askGeminiAssistant(sportLabel, modeLabel, userText, apiKey, modelName) {
+      const cleanModel = (modelName || "gemini-2.5-flash").trim();
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cleanModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const prompt = `
+أنت مساعد ذكاء اصطناعي خبير ومعلّم وحكم معتمد في رياضة ${sportLabel}.
+الوضع المطلوب: ${modeLabel}.
+أجب باللغة العربية بأسلوب واضح ومباشر ومفيد على النص التالي:
+"${userText}"
+
+أعد النتيجة بصيغة JSON صريحة فقط بالحقول التالية:
+{
+  "verdict": "العنوان أو الحكم المختصر المباشر",
+  "explanation": "الشرح أو التفسير القانوني/التدريبي الواضح في جملتين إلى ثلاث",
+  "tip": "نصيحة عملية قصيرة ومفيدة"
+}
+`.trim();
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.25,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error?.message || `HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      return extractJsonObject(rawText);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderVerdictTo(containerId, result, sourceType, noteText = "") {
+      const container = document.getElementById(containerId);
+      const isAi = sourceType === "ai";
+      container.innerHTML = `
+        <div class="verdict-box ${isAi ? "ai" : "local"}">
+          <div class="verdict-header">
+            <span>الخلاصة: ${escapeHtml(result.verdict || "غير محدد")}</span>
+            <span class="tag ${isAi ? "ai-tag" : "local-tag"}">${isAi ? "مساعد Gemini AI" : "المساعد الداخلي"}</span>
+          </div>
+          <p style="margin: 0 0 8px;"><strong>التوضيح:</strong> ${escapeHtml(result.explanation || "")}</p>
+          <p style="margin: 0;"><strong>نصيحة:</strong> ${escapeHtml(result.tip || "")}</p>
+          ${noteText ? `<p class="small-note" style="margin-top: 10px;">${escapeHtml(noteText)}</p>` : ""}
+        </div>
+      `;
+    }
+
+    const modeNames = {
+      judge: "تحكيم موقف قانوني",
+      coach: "تدريب وتطوير المهارات",
+      explain: "شرح قانون أو قاعدة"
+    };
+
+    // زر مساعد تنس الطاولة
+    const judgeBtn = document.getElementById("judgeBtn");
+    judgeBtn.addEventListener("click", async () => {
+      const text = incidentInput.value.trim();
+      if (!text) {
+        alert("يرجى كتابة سؤالك أو وصف الحالة في تنس الطاولة أولاً.");
+        return;
+      }
+
+      const key = getEffectiveApiKey();
+      const model = modelInput.value.trim() || "gemini-2.5-flash";
+
+      judgeBtn.disabled = true;
+      judgeBtn.textContent = "جاري المعالجة...";
+
+      try {
+        if (key) {
+          const aiResult = await askGeminiAssistant("تنس الطاولة (ITTF)", modeNames[ttMode] || "تحكيم ومساعدة", text, key, model);
+          renderVerdictTo("verdictContainer", aiResult, "ai");
+        } else {
+          const localResult = localTTRefereeFallback(text, ttMode);
+          renderVerdictTo("verdictContainer", localResult, "local", "تم استخدام المساعد الداخلي لعدم إدخال مفتاح Gemini API.");
+        }
+      } catch (err) {
+        const localResult = localTTRefereeFallback(text, ttMode);
+        renderVerdictTo("verdictContainer", localResult, "local", `تعذر الاتصال بـ Gemini (${err.message})، فتم عرض رد المساعد الداخلي.`);
+      } finally {
+        judgeBtn.disabled = false;
+        judgeBtn.textContent = "اسأل المساعد الآن";
+      }
+    });
+
+    // زر مساعد الكرة الطائرة
+    const vbJudgeBtn = document.getElementById("vbJudgeBtn");
+    vbJudgeBtn.addEventListener("click", async () => {
+      const text = vbIncidentInput.value.trim();
+      if (!text) {
+        alert("يرجى كتابة سؤالك أو وصف الحالة في الكرة الطائرة أولاً.");
+        return;
+      }
+
+      const key = getEffectiveApiKey();
+      const model = modelInput.value.trim() || "gemini-2.5-flash";
+
+      vbJudgeBtn.disabled = true;
+      vbJudgeBtn.textContent = "جاري المعالجة...";
+
+      try {
+        if (key) {
+          const aiResult = await askGeminiAssistant("الكرة الطائرة (FIVB)", modeNames[vbMode] || "تحكيم ومساعدة", text, key, model);
+          renderVerdictTo("vbVerdictContainer", aiResult, "ai");
+        } else {
+          const localResult = localVBRefereeFallback(text, vbMode);
+          renderVerdictTo("vbVerdictContainer", localResult, "local", "تم استخدام المساعد الداخلي لعدم إدخال مفتاح Gemini API (يمكنك إضافة المفتاح من تبويب مساعد تنس الطاولة).");
+        }
+      } catch (err) {
+        const localResult = localVBRefereeFallback(text, vbMode);
+        renderVerdictTo("vbVerdictContainer", localResult, "local", `تعذر الاتصال بـ Gemini (${err.message})، فتم عرض رد المساعد الداخلي.`);
+      } finally {
+        vbJudgeBtn.disabled = false;
+        vbJudgeBtn.textContent = "اسأل مساعد الطائرة الآن";
+      }
+    });
+
+    // محاكي قوانين الإرسال الواقعي لتنس الطاولة
+    const tossHeightRange = document.getElementById("tossHeightRange");
+    const tossAngleRange = document.getElementById("tossAngleRange");
+    const contactPosRange = document.getElementById("contactPosRange");
+    const servePalmType = document.getElementById("servePalmType");
+    const serveVisibility = document.getElementById("serveVisibility");
+    const serveBounceOwn = document.getElementById("serveBounceOwn");
+    const serveNetTouch = document.getElementById("serveNetTouch");
+
+    function applyServePreset(preset) {
+      if (preset === "legal") {
+        servePalmType.value = "open_free";
+        serveVisibility.value = "clear";
+        tossHeightRange.value = 20;
+        tossAngleRange.value = 8;
+        contactPosRange.value = 15;
+        serveBounceOwn.value = "own_court";
+        serveNetTouch.value = "clean";
+      } else if (preset === "lowToss") {
+        servePalmType.value = "open_free";
+        serveVisibility.value = "clear";
+        tossHeightRange.value = 9;
+        tossAngleRange.value = 10;
+        contactPosRange.value = 12;
+        serveBounceOwn.value = "own_court";
+        serveNetTouch.value = "clean";
+      } else if (preset === "hidden") {
+        servePalmType.value = "open_free";
+        serveVisibility.value = "obscured";
+        tossHeightRange.value = 22;
+        tossAngleRange.value = 6;
+        contactPosRange.value = 15;
+        serveBounceOwn.value = "own_court";
+        serveNetTouch.value = "clean";
+      } else if (preset === "netLet") {
+        servePalmType.value = "open_free";
+        serveVisibility.value = "clear";
+        tossHeightRange.value = 20;
+        tossAngleRange.value = 5;
+        contactPosRange.value = 14;
+        serveBounceOwn.value = "own_court";
+        serveNetTouch.value = "net_in";
+      } else if (preset === "overTable") {
+        servePalmType.value = "open_free";
+        serveVisibility.value = "clear";
+        tossHeightRange.value = 18;
+        tossAngleRange.value = 10;
+        contactPosRange.value = -12;
+        serveBounceOwn.value = "own_court";
+        serveNetTouch.value = "clean";
+      }
+      updateSpatialSim();
+    }
+
+    function drawServeDiagram(h, pos, isFault, isLet) {
+      const canvas = document.getElementById("serveSimCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#0b2545";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // الطاولة والشبكة
+      ctx.fillStyle = "#1d63b8";
+      ctx.fillRect(140, 138, 340, 14);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(308, 106, 4, 32);
+
+      // نقطة النهاية اليمنى (ملعب المرسل)
+      const endLineX = 480;
+      const hitX = endLineX + pos * 1.4;
+      const hitY = 112;
+      const tossTopY = Math.max(24, hitY - h * 2.2);
+
+      // خط الرمي العمودي
+      ctx.strokeStyle = h >= 16 ? "#38bdf8" : "#f87171";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(hitX, hitY);
+      ctx.lineTo(hitX, tossTopY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // قوس مسار الكرة نحو الملعب الآخر
+      ctx.strokeStyle = isFault ? "#f87171" : (isLet ? "#facc15" : "#4ade80");
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(hitX, hitY);
+      ctx.quadraticCurveTo(310, 48, 195, 136);
+      ctx.stroke();
+
+      // الكرة في قمة الرمي والضرب
+      ctx.fillStyle = "#fb923c";
+      ctx.beginPath();
+      ctx.arc(hitX, tossTopY, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.arc(hitX, hitY, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 12px Tahoma, Arial";
+      ctx.fillText(`الرمي: ${h} سم`, Math.min(490, hitX + 12), tossTopY + 5);
+      ctx.fillText("الشبكة", 288, 98);
+    }
+
+    function updateSpatialSim() {
+      const h = Number(tossHeightRange.value);
+      const a = Number(tossAngleRange.value);
+      const pos = Number(contactPosRange.value);
+
+      document.getElementById("tossHeightVal").textContent = `${h} سم`;
+      document.getElementById("tossAngleVal").textContent = `${a}°`;
+      document.getElementById("contactPosVal").textContent =
+        pos >= 0 ? `+${pos} سم خلف الخط` : `${Math.abs(pos)} سم داخل الطاولة`;
+
+      const resBox = document.getElementById("spatialSimResult");
+      const faults = [];
+
+      if (servePalmType.value !== "open_free") {
+        faults.push("الكرة يجب أن تكون ثابتة وحرة ومكشوفة على راحة اليد المبسوطة قبل الرمي.");
+      }
+      if (serveVisibility.value !== "clear") {
+        faults.push("الكرة محجوبة عن رؤية المستقبل أو الحكم أثناء الإرسال.");
+      }
+      if (h < 16) {
+        faults.push(`ارتفاع الرمي (${h} سم) أقل من الحد الأدنى القانوني (16 سم).`);
+      }
+      if (a > 25) {
+        faults.push(`زاوية الرمي مائلة (${a}°) ويجب أن يكون الرمي عمودياً تقريباً.`);
+      }
+      if (pos < 0) {
+        faults.push("ضرب الكرة فوق سطح الطاولة داخل خط النهاية غير قانوني.");
+      }
+      if (serveBounceOwn.value !== "own_court") {
+        faults.push("لم تلمس الكرة ملعب المرسل أولاً أو أخفقت في العبور.");
+      }
+
+      const isLet = faults.length === 0 && serveNetTouch.value === "net_in";
+      drawServeDiagram(h, pos, faults.length > 0, isLet);
+
+      if (faults.length > 0) {
+        resBox.className = "sim-result bad";
+        resBox.innerHTML = "❌ <strong>خطأ إرسال (نقطة للمستقبل):</strong> " + faults.join(" ");
+      } else if (isLet) {
+        resBox.className = "sim-result";
+        resBox.style.background = "#fff6e5";
+        resBox.style.color = "#8a5300";
+        resBox.style.border = "1px solid #f3d299";
+        resBox.innerHTML = "🔁 <strong>إعادة نقطة (Let):</strong> الكرة لمست الشبكة أثناء الإرسال وعبرت بشكل صحيح — تُعاد النقطة دون خسارة نقطة.";
+      } else {
+        resBox.style.background = "";
+        resBox.style.color = "";
+        resBox.style.border = "";
+        resBox.className = "sim-result ok";
+        resBox.innerHTML = "✅ <strong>إرسال قانوني 100%:</strong> الرمي والوضوح ومكان الضرب والارتداد مطابقة لقوانين الاتحاد الدولي (ITTF).";
+      }
+    }
+
+    [
+      tossHeightRange,
+      tossAngleRange,
+      contactPosRange,
+      servePalmType,
+      serveVisibility,
+      serveBounceOwn,
+      serveNetTouch
+    ].forEach((el) => {
+      el.addEventListener("input", updateSpatialSim);
+      el.addEventListener("change", updateSpatialSim);
+    });
+    updateSpatialSim();
+
+    // عدّاد نقاط تنس الطاولة
+    let p1 = 0;
+    let p2 = 0;
+
+    function getP1Name() {
+      return (document.getElementById("nameP1Input")?.value || "").trim() || "اللاعب 1";
+    }
+
+    function getP2Name() {
+      return (document.getElementById("nameP2Input")?.value || "").trim() || "اللاعب 2";
+    }
+
+    function updatePlayerNames() {
+      updateScoreboard();
+    }
+
+    function updateScoreboard() {
+      const n1 = getP1Name();
+      const n2 = getP2Name();
+      document.getElementById("scoreP1").textContent = p1;
+      document.getElementById("scoreP2").textContent = p2;
+
+      const total = p1 + p2;
+      let serverPlayer = 1;
+
+      if (p1 >= 10 && p2 >= 10) {
+        serverPlayer = total % 2 === 0 ? 1 : 2;
+      } else {
+        serverPlayer = Math.floor(total / 2) % 2 === 0 ? 1 : 2;
+      }
+
+      const s1 = document.getElementById("serverP1");
+      const s2 = document.getElementById("serverP2");
+
+      if (serverPlayer === 1) {
+        s1.textContent = `الإرسال مع ${n1}`;
+        s1.classList.remove("muted-pill");
+        s2.textContent = "في الانتظار";
+        s2.classList.add("muted-pill");
+      } else {
+        s2.textContent = `الإرسال مع ${n2}`;
+        s2.classList.remove("muted-pill");
+        s1.textContent = "في الانتظار";
+        s1.classList.add("muted-pill");
+      }
+
+      const statusEl = document.getElementById("matchStatus");
+      const maxScore = Math.max(p1, p2);
+      const diff = Math.abs(p1 - p2);
+
+      if (maxScore >= 11 && diff >= 2) {
+        const winner = p1 > p2 ? n1 : n2;
+        statusEl.textContent = `🏆 انتهى الشوط لصالح ${winner} (${p1} - ${p2})`;
+      } else if (p1 >= 10 && p2 >= 10) {
+        statusEl.textContent = `⚖️ وضعية تعادل حاسم (10-10 أو أكثر) — الإرسال نقطة بنقطة حتى فارق نقطتين`;
+      } else {
+        statusEl.textContent = `الشوط مستمر من 11 نقطة (فارق نقطتين للحسم)`;
+      }
+    }
+
+    function addPoint(player, delta = 1) {
+      if (player === 1) {
+        p1 = Math.max(0, p1 + delta);
+      } else {
+        p2 = Math.max(0, p2 + delta);
+      }
+      updateScoreboard();
+    }
+
+    function resetMatch() {
+      p1 = 0;
+      p2 = 0;
+      updateScoreboard();
+    }
+
+    updateScoreboard();
+
+    // عدّاد نقاط الكرة الطائرة
+    let vbA = 0;
+    let vbB = 0;
+    let vbTarget = 25;
+    let vbServer = "A";
+
+    function toggleVbTarget() {
+      vbTarget = vbTarget === 25 ? 15 : 25;
+      document.getElementById("vbSetModeBtn").textContent =
+        vbTarget === 25
+          ? "نظام الشوط الحالي: عادي (25 نقطة)"
+          : "نظام الشوط الحالي: شوط خامس فاصل (15 نقطة)";
+      updateVbScoreboard();
+    }
+
+    // نظام تنظيم دوري (Round-Robin) لتنس الطاولة والكرة الطائرة
+    const leaguesState = {
+      tt: { players: [], matches: [] },
+      vb: { players: [], matches: [] }
+    };
+
+    function parsePlayersList(rawText) {
+      return rawText
+        .split(/[,،\n]+/)
+        .map((s) => s.trim())
+        .filter((s, idx, arr) => s.length > 0 && arr.indexOf(s) === idx);
+    }
+
+    function buildLeague(sportKey) {
+      const inputEl = document.getElementById(`${sportKey}LeaguePlayersInput`);
+      const players = parsePlayersList(inputEl.value);
+      if (players.length < 3) {
+        alert("يرجى إدخال 3 لاعبين أو فرق على الأقل لتنظيم الدوري.");
+        return;
+      }
+
+      const matches = [];
+      for (let i = 0; i < players.length; i++) {
+        for (let j = i + 1; j < players.length; j++) {
+          matches.push({
+            id: matches.length + 1,
+            p1: players[i],
+            p2: players[j],
+            s1: "",
+            s2: ""
+          });
+        }
+      }
+
+      leaguesState[sportKey] = { players, matches };
+      renderLeague(sportKey);
+    }
+
+    function clearLeague(sportKey) {
+      leaguesState[sportKey] = { players: [], matches: [] };
+      document.getElementById(`${sportKey}LeagueContainer`).innerHTML = "";
+    }
+
+    function updateLeagueMatchScore(sportKey, matchIdx, side, val) {
+      const m = leaguesState[sportKey].matches[matchIdx];
+      if (!m) return;
+      const num = val === "" ? "" : Math.max(0, Number(val));
+      if (side === 1) m.s1 = num;
+      else m.s2 = num;
+      renderLeagueStandingsOnly(sportKey);
+    }
+
+    function loadLeagueMatchToCounter(sportKey, matchIdx) {
+      const m = leaguesState[sportKey].matches[matchIdx];
+      if (!m) return;
+      if (sportKey === "tt") {
+        document.getElementById("nameP1Input").value = m.p1;
+        document.getElementById("nameP2Input").value = m.p2;
+        resetMatch();
+        activateTabInNav(document.getElementById("tabsTT"), "tt-score");
+      } else {
+        document.getElementById("nameTeamAInput").value = m.p1;
+        document.getElementById("nameTeamBInput").value = m.p2;
+        resetVbMatch();
+        activateTabInNav(document.getElementById("tabsVB"), "vb-score");
+      }
+    }
+
+    function computeStandings(state) {
+      const map = {};
+      state.players.forEach((name) => {
+        map[name] = { name, played: 0, won: 0, lost: 0, points: 0 };
+      });
+
+      state.matches.forEach((m) => {
+        if (m.s1 === "" || m.s2 === "" || Number.isNaN(m.s1) || Number.isNaN(m.s2)) return;
+        const a = Number(m.s1);
+        const b = Number(m.s2);
+        if (a === b) return;
+        map[m.p1].played += 1;
+        map[m.p2].played += 1;
+        if (a > b) {
+          map[m.p1].won += 1;
+          map[m.p1].points += 3;
+          map[m.p2].lost += 1;
+        } else {
+          map[m.p2].won += 1;
+          map[m.p2].points += 3;
+          map[m.p1].lost += 1;
+        }
+      });
+
+      return Object.values(map).sort((x, y) => {
+        if (y.points !== x.points) return y.points - x.points;
+        return y.won - x.won;
+      });
+    }
+
+    function renderLeagueStandingsOnly(sportKey) {
+      const tbody = document.getElementById(`${sportKey}StandingsBody`);
+      if (!tbody) return;
+      const rows = computeStandings(leaguesState[sportKey]);
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td><strong>${idx + 1}</strong></td>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${r.played}</td>
+          <td>${r.won}</td>
+          <td>${r.lost}</td>
+          <td><strong>${r.points}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderLeague(sportKey) {
+      const container = document.getElementById(`${sportKey}LeagueContainer`);
+      const state = leaguesState[sportKey];
+      if (!state.players.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const matchesHtml = state.matches.map((m, idx) => `
+        <div class="match-row">
+          <div>
+            <strong>مباراة ${m.id}:</strong> ${escapeHtml(m.p1)} <span style="color:var(--muted);">ضد</span> ${escapeHtml(m.p2)}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <input type="number" min="0" class="score-mini-input" value="${m.s1}" placeholder="0" aria-label="نتيجة ${escapeHtml(m.p1)}" onchange="updateLeagueMatchScore('${sportKey}', ${idx}, 1, this.value)" />
+            <span>-</span>
+            <input type="number" min="0" class="score-mini-input" value="${m.s2}" placeholder="0" aria-label="نتيجة ${escapeHtml(m.p2)}" onchange="updateLeagueMatchScore('${sportKey}', ${idx}, 2, this.value)" />
+            <button class="secondary" type="button" onclick="loadLeagueMatchToCounter('${sportKey}', ${idx})">نقل للعدّاد</button>
+          </div>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <div style="margin-top: 16px;">
+          <h3>📋 جدول الترتيب (3 نقاط للفوز)</h3>
+          <div class="league-table-wrap">
+            <table class="league-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>لعب</th>
+                  <th>فاز</th>
+                  <th>خسر</th>
+                  <th>النقاط</th>
+                </tr>
+              </thead>
+              <tbody id="${sportKey}StandingsBody"></tbody>
+            </table>
+          </div>
+          <h3 style="margin-top: 18px;">⚔️ جدول المباريات</h3>
+          ${matchesHtml}
+        </div>
+      `;
+      renderLeagueStandingsOnly(sportKey);
+    }
+
+
+    // مكتبة الفيديوهات التعليمية الجاهزة (عرض منظوري حركي محسن)
+    const builtInVideos = {
+      1: { playing: false, t: 0, speed: 1, raf: null },
+      2: { playing: false, t: 0, speed: 1, raf: null },
+      3: { playing: false, t: 0, speed: 1, raf: null },
+      4: { playing: false, t: 0, speed: 1, raf: null },
+      5: { playing: false, t: 0, speed: 1, raf: null },
+      6: { playing: false, t: 0, speed: 1, raf: null }
+    };
+
+    function drawArenaScene(ctx, w, h, isVolleyball) {
+      // خلفية صالة رياضية عميقة مع تدرج لوني وإضاءة كشافات
+      const bg = ctx.createLinearGradient(0, 0, 0, h);
+      if (isVolleyball) {
+        bg.addColorStop(0, "#090d16");
+        bg.addColorStop(0.55, "#162032");
+        bg.addColorStop(0.56, "#9a4a12");
+        bg.addColorStop(1, "#4a1e06");
+      } else {
+        bg.addColorStop(0, "#051224");
+        bg.addColorStop(0.55, "#0d294a");
+        bg.addColorStop(0.56, "#142c4c");
+        bg.addColorStop(1, "#081629");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // حزم ضوئية من السقف
+      [140, 420].forEach((lx) => {
+        const beam = ctx.createLinearGradient(lx, 10, lx, h * 0.75);
+        beam.addColorStop(0, "rgba(255, 250, 230, 0.14)");
+        beam.addColorStop(1, "rgba(255, 250, 230, 0)");
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(lx - 26, 10);
+        ctx.lineTo(lx + 26, 10);
+        ctx.lineTo(lx + 95, h * 0.75);
+        ctx.lineTo(lx - 95, h * 0.75);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      // خطوط أرضية بمنظور مائل
+      const horizonY = h * 0.56;
+      ctx.strokeStyle = isVolleyball ? "rgba(255, 237, 213, 0.22)" : "rgba(186, 230, 253, 0.16)";
+      ctx.lineWidth = 1.5;
+      for (let i = -3; i <= 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w / 2 + i * 35, horizonY);
+        ctx.lineTo(w / 2 + i * 135, h);
+        ctx.stroke();
+      }
+    }
+
+    function drawLimb(ctx, x1, y1, x2, y2, width, color) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+
+    function drawDetailedAthlete(ctx, opts) {
+      const {
+        x,
+        floorY,
+        jump = 0,
+        dir = 1,
+        kneeFlex = 0.2,
+        armAngle = -0.3,
+        shirtColor = "#0284c7",
+        shortsColor = "#1e293b",
+        hasRacket = false,
+        racketTilt = 0,
+        secondArmUp = false
+      } = opts;
+
+      // ظل واقعي على الأرض يتصاغر عند القفز
+      const shadowScale = Math.max(0.55, 1 - jump / 110);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+      ctx.beginPath();
+      ctx.ellipse(x, floorY + 2, 26 * shadowScale, 6 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const baseY = floorY - jump;
+      const ankleY = baseY - 3;
+      const hipY = baseY - 46 + kneeFlex * 12;
+      const shoulderY = hipY - 36;
+      const neckY = shoulderY - 5;
+      const headY = neckY - 10;
+
+      const skin = "#f1c29b";
+      const shoe = "#f8fafc";
+
+      // الساق الخلفية والأمامية
+      const backFootX = x - dir * (11 + kneeFlex * 8);
+      const frontFootX = x + dir * (11 + kneeFlex * 8);
+      const backKneeX = (x + backFootX) / 2 + dir * (5 + kneeFlex * 10);
+      const frontKneeX = (x + frontFootX) / 2 + dir * (8 + kneeFlex * 12);
+      const kneeY = (hipY + ankleY) / 2 - kneeFlex * 6;
+
+      drawLimb(ctx, x - dir * 3, hipY, backKneeX, kneeY, 7, shortsColor);
+      drawLimb(ctx, backKneeX, kneeY, backFootX, ankleY, 6, skin);
+
+      drawLimb(ctx, x + dir * 3, hipY, frontKneeX, kneeY, 7.5, shortsColor);
+      drawLimb(ctx, frontKneeX, kneeY, frontFootX, ankleY, 6.5, skin);
+
+      // حذاء رياضي
+      ctx.fillStyle = shoe;
+      ctx.beginPath();
+      ctx.ellipse(backFootX + dir * 4, ankleY + 1.5, 7.5, 3.3, 0, 0, Math.PI * 2);
+      ctx.ellipse(frontFootX + dir * 4, ankleY + 1.5, 7.5, 3.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // الجذع (قميص رياضي مائل قليلاً للأمام)
+      const hipCenterX = x;
+      const shoulderCenterX = x + dir * (5 + kneeFlex * 6);
+      drawLimb(ctx, hipCenterX, hipY + 2, shoulderCenterX, shoulderY, 13, shirtColor);
+
+      // الذراع غير الضاربة
+      if (secondArmUp) {
+        drawLimb(ctx, shoulderCenterX, shoulderY + 2, shoulderCenterX + dir * 8, shoulderY - 24, 5.5, skin);
+      } else {
+        drawLimb(ctx, shoulderCenterX, shoulderY + 2, shoulderCenterX - dir * 8, hipY - 6, 5.5, skin);
+      }
+
+      // الرقبة والرأس والشعر
+      drawLimb(ctx, shoulderCenterX, shoulderY, shoulderCenterX + dir * 2, neckY, 5, skin);
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.arc(shoulderCenterX + dir * 3, headY, 9.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.arc(shoulderCenterX + dir * 2, headY - 2, 9.5, Math.PI * 0.9, Math.PI * 2.05);
+      ctx.fill();
+
+      // الذراع الضاربة + المضرب (إن وجد)
+      const len1 = 15;
+      const len2 = 15;
+      const elbowX = shoulderCenterX + dir * 2 + Math.cos(armAngle) * len1;
+      const elbowY = shoulderY + 2 + Math.sin(armAngle) * len1;
+      const handX = elbowX + Math.cos(armAngle - 0.35) * len2;
+      const handY = elbowY + Math.sin(armAngle - 0.35) * len2;
+
+      drawLimb(ctx, shoulderCenterX + dir * 2, shoulderY + 2, elbowX, elbowY, 6, skin);
+      drawLimb(ctx, elbowX, elbowY, handX, handY, 5.5, skin);
+
+      if (hasRacket) {
+        ctx.save();
+        ctx.translate(handX, handY);
+        ctx.rotate(armAngle * 0.5 + racketTilt);
+        // مقبض المضرب
+        ctx.fillStyle = "#b45309";
+        ctx.fillRect(-dir * 7, -2.2, 8, 4.4);
+        // شفرة المضرب الحمراء
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath();
+        ctx.ellipse(dir * 5.5, 0, 5.5, 11.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#fef2f2";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawPerspectiveTTTable(ctx, floorY) {
+      const topY = floorY - 62;
+      const leftX = 112;
+      const rightX = 448;
+      const midX = (leftX + rightX) / 2;
+
+      // أرجل الطاولة
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 4;
+      drawLimb(ctx, leftX + 28, topY + 10, leftX + 22, floorY, 4, "#94a3b8");
+      drawLimb(ctx, rightX - 28, topY + 10, rightX - 22, floorY, 4, "#94a3b8");
+
+      // سطح الطاولة الأزرق بمنظور خفيف
+      ctx.fillStyle = "#1d4ed8";
+      ctx.beginPath();
+      ctx.moveTo(leftX + 12, topY - 12);
+      ctx.lineTo(rightX - 12, topY - 12);
+      ctx.lineTo(rightX, topY + 4);
+      ctx.lineTo(leftX, topY + 4);
+      ctx.closePath();
+      ctx.fill();
+
+      // سماكة حافة الطاولة
+      ctx.fillStyle = "#1e3a8a";
+      ctx.fillRect(leftX, topY + 4, rightX - leftX, 6);
+
+      // خط المنتصف الطولي وخط العرض الأبيض
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(leftX + 6, topY - 4);
+      ctx.lineTo(rightX - 6, topY - 4);
+      ctx.stroke();
+
+      // الشبكة في المنتصف
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(midX - 2, topY - 30, 4, 30);
+      ctx.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(midX - 5, topY - 28, 10, 26);
+      for (let y = topY - 22; y < topY; y += 6) {
+        ctx.beginPath();
+        ctx.moveTo(midX - 5, y);
+        ctx.lineTo(midX + 5, y);
+        ctx.stroke();
+      }
+    }
+
+    function drawPerspectiveVBNet(ctx, floorY) {
+      const midX = 280;
+      const topY = floorY - 134;
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 4;
+      drawLimb(ctx, midX, topY, midX, floorY, 4, "#cbd5e1");
+
+      // الشريط العلوي الأبيض للشبكة
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(midX - 6, topY, 12, 6);
+
+      // شبكة أفقية وعمودية خفيفة
+      ctx.strokeStyle = "rgba(255,255,255,0.35)";
+      ctx.lineWidth = 1.1;
+      for (let y = topY + 12; y < floorY; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(midX - 4, y);
+        ctx.lineTo(midX + 4, y);
+        ctx.stroke();
+      }
+    }
+
+    function drawCinemaBall(ctx, x, y, r, angle, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      const g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.4, color);
+      g.addColorStop(1, "#451a03");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // درز الكرة لإظهار الدوران الحقيقي
+      ctx.strokeStyle = "rgba(255,255,255,0.65)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.72, -0.7, 1.1);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMotionArc(ctx, pts, color) {
+      if (pts.length < 2) return;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 1. الضربة الأمامية (تنس الطاولة)
+    function drawVideo1(t) {
+      const c = document.getElementById("vidCanvas1");
+      const cap = document.getElementById("vidCaption1");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, floorY = 278;
+      drawArenaScene(ctx, w, h, false);
+      drawPerspectiveTTTable(ctx, floorY);
+
+      const p = (t * 0.011) % 1;
+      const bounce = Math.abs(Math.sin(p * Math.PI * 2));
+      const bx = 115 + p * 330;
+      const by = (floorY - 66) - bounce * 64;
+
+      const armSwing = p < 0.25 ? -0.9 + (p / 0.25) * 1.4 : 0.5 - ((p - 0.25) / 0.75) * 0.7;
+      drawDetailedAthlete(ctx, {
+        x: 72,
+        floorY,
+        dir: 1,
+        kneeFlex: 0.25 + bounce * 0.2,
+        armAngle: armSwing,
+        shirtColor: "#0284c7",
+        hasRacket: true
+      });
+      drawDetailedAthlete(ctx, {
+        x: 488,
+        floorY,
+        dir: -1,
+        kneeFlex: 0.22,
+        armAngle: -0.45,
+        shirtColor: "#0d9488",
+        hasRacket: true
+      });
+
+      drawMotionArc(ctx, [{ x: 115, y: floorY - 82 }, { x: 280, y: floorY - 125 }, { x: 445, y: floorY - 82 }], "rgba(251, 146, 60, 0.35)");
+      drawCinemaBall(ctx, bx, by, 6.5, t * 0.28, "#fb923c");
+
+      if (cap) {
+        cap.textContent = p < 0.5
+          ? "تحريك الذراع والمضرب للأمام أمام الجسم مع ارتداد الكرة فوق الطاولة"
+          : "متابعة مسار الكرة نحو ملعب المنافس مع ثبات القدمين";
+      }
+    }
+
+    // 2. رمي الإرسال العمودي 16 سم (تنس الطاولة)
+    function drawVideo2(t) {
+      const c = document.getElementById("vidCanvas2");
+      const cap = document.getElementById("vidCaption2");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, floorY = 278;
+      drawArenaScene(ctx, w, h, false);
+      drawPerspectiveTTTable(ctx, floorY);
+
+      const p = (t * 0.01) % 1;
+      const tossPhase = p < 0.45;
+      const lift = tossPhase ? Math.sin((p / 0.45) * Math.PI) : 0;
+      const serveP = tossPhase ? 0 : (p - 0.45) / 0.55;
+
+      drawDetailedAthlete(ctx, {
+        x: 484,
+        floorY,
+        dir: -1,
+        kneeFlex: 0.2,
+        armAngle: tossPhase ? -1.1 + lift * 0.5 : -0.35,
+        shirtColor: "#0284c7",
+        hasRacket: true,
+        secondArmUp: tossPhase
+      });
+
+      const serverX = 462;
+      const palmY = floorY - 92;
+      const topY = floorY - 62;
+
+      // مقياس ارتفاع الرمي 16 سم
+      ctx.strokeStyle = "#38bdf8";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(serverX, palmY);
+      ctx.lineTo(serverX, palmY - 76);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#e0f2fe";
+      ctx.font = "bold 12px Tahoma, Arial";
+      ctx.fillText("رمي عمودي >= 16 سم", serverX - 135, palmY - 64);
+
+      let bx = serverX;
+      let by = palmY - lift * 74;
+      if (!tossPhase) {
+        bx = serverX - serveP * 290;
+        const arc = Math.abs(Math.sin(serveP * Math.PI * 2));
+        by = (palmY - 14) - serveP * 24 - arc * 36;
+        if (serveP > 0.72) by = Math.min(topY - 6, by + 28);
+      }
+
+      drawCinemaBall(ctx, bx, by, 6.5, t * 0.22, "#facc15");
+
+      if (cap) {
+        cap.textContent = tossPhase
+          ? "رمي الكرة عمودياً من راحة اليد المفتوحة بارتفاع لا يقل عن 16 سم"
+          : "ضرب الكرة وهي هابطة خلف خط النهاية لارتدادها القانوني";
+      }
+    }
+
+    // 3. التمرير السفلي والدوران (الكرة الطائرة)
+    function drawVideo3(t) {
+      const c = document.getElementById("vidCanvas3");
+      const cap = document.getElementById("vidCaption3");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, floorY = 282;
+      drawArenaScene(ctx, w, h, true);
+      drawPerspectiveVBNet(ctx, floorY);
+
+      const p = (t * 0.011) % 1;
+      const passDip = Math.sin(p * Math.PI * 2) * 0.25;
+
+      drawDetailedAthlete(ctx, {
+        x: 118,
+        floorY,
+        dir: 1,
+        kneeFlex: 0.35 + Math.max(0, passDip),
+        armAngle: 0.55,
+        shirtColor: "#0ea5e9",
+        shortsColor: "#0f172a"
+      });
+      drawDetailedAthlete(ctx, {
+        x: 442,
+        floorY,
+        dir: -1,
+        kneeFlex: 0.25,
+        armAngle: 0.45,
+        shirtColor: "#f43f5e",
+        shortsColor: "#0f172a"
+      });
+
+      const bx = 135 + p * 290;
+      const by = (floorY - 68) - Math.sin(p * Math.PI) * 116;
+
+      drawMotionArc(ctx, [{ x: 135, y: floorY - 68 }, { x: 280, y: floorY - 184 }, { x: 425, y: floorY - 68 }], "rgba(254, 240, 138, 0.32)");
+      drawCinemaBall(ctx, bx, by, 9.5, t * 0.18, "#fde047");
+
+      if (cap) {
+        cap.textContent = p < 0.5
+          ? "تمرير سفلي متزن بالساعدين مع ثني الركبتين لرفع الكرة فوق الشبكة"
+          : "وصول الكرة للجهة الأخرى واستعداد الفريق للدوران باتجاه عقارب الساعة";
+      }
+    }
+
+    // 4. الضربة الخلفية وحركة القدمين (تنس الطاولة)
+    function drawVideo4(t) {
+      const c = document.getElementById("vidCanvas4");
+      const cap = document.getElementById("vidCaption4");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, floorY = 278;
+      drawArenaScene(ctx, w, h, false);
+      drawPerspectiveTTTable(ctx, floorY);
+
+      const p = (t * 0.013) % 1;
+      const slideX = Math.sin(p * Math.PI * 2) * 24;
+      const bounce = Math.abs(Math.sin(p * Math.PI * 2));
+
+      drawDetailedAthlete(ctx, {
+        x: 78 + slideX,
+        floorY,
+        dir: 1,
+        kneeFlex: 0.3 + bounce * 0.15,
+        armAngle: -0.2 + Math.sin(p * Math.PI * 4) * 0.35,
+        shirtColor: "#0284c7",
+        hasRacket: true
+      });
+      drawDetailedAthlete(ctx, {
+        x: 486,
+        floorY,
+        dir: -1,
+        kneeFlex: 0.2,
+        armAngle: -0.3,
+        shirtColor: "#0d9488",
+        hasRacket: true
+      });
+
+      const bx = 440 - p * 325;
+      const by = (floorY - 66) - bounce * 56;
+      drawCinemaBall(ctx, bx, by, 6.5, -t * 0.25, "#fb923c");
+
+      if (cap) {
+        cap.textContent = p < 0.5
+          ? "تحريك القدمين بخطوات قصيرة وسريعة لوضع الجسم في زاوية الضربة الخلفية"
+          : "رد الكرة بثبات وتحكم مع الحفاظ على مركز ثقل منخفض";
+      }
+    }
+
+    // 5. الإعداد والضربة الساحقة (الكرة الطائرة)
+    function drawVideo5(t) {
+      const c = document.getElementById("vidCanvas5");
+      const cap = document.getElementById("vidCaption5");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, floorY = 282;
+      drawArenaScene(ctx, w, h, true);
+      drawPerspectiveVBNet(ctx, floorY);
+
+      const p = (t * 0.012) % 1;
+      const spikeWindow = p >= 0.42 && p <= 0.72;
+      const jump = spikeWindow ? Math.sin(((p - 0.42) / 0.3) * Math.PI) * 38 : 0;
+
+      drawDetailedAthlete(ctx, {
+        x: 218,
+        floorY,
+        jump,
+        dir: 1,
+        kneeFlex: jump > 0 ? 0.1 : 0.3,
+        armAngle: spikeWindow ? -1.35 : -0.4,
+        shirtColor: "#f59e0b",
+        shortsColor: "#0f172a",
+        secondArmUp: spikeWindow
+      });
+      drawDetailedAthlete(ctx, {
+        x: 444,
+        floorY,
+        dir: -1,
+        kneeFlex: 0.3,
+        armAngle: 0.4,
+        shirtColor: "#38bdf8",
+        shortsColor: "#0f172a"
+      });
+
+      let bx, by;
+      if (p < 0.45) {
+        const u = p / 0.45;
+        bx = 120 + u * 116;
+        by = (floorY - 76) - Math.sin(u * Math.PI * 0.85) * 96;
+      } else {
+        const u = (p - 0.45) / 0.55;
+        bx = 236 + u * 196;
+        by = (floorY - 154) + u * 136;
+      }
+
+      drawCinemaBall(ctx, bx, by, 9.5, t * 0.3, "#fde047");
+
+      if (cap) {
+        cap.textContent = p < 0.45
+          ? "مرحلة الإعداد: رفع الكرة بارتفاع مناسب للقفز والهجوم"
+          : "مرحلة الضربة الساحقة: القفز وضرب الكرة للأسفل داخل ملعب الخصم";
+      }
+    }
+
+    // 6. حائط الصد والدفاع الخلفي (الكرة الطائرة)
+    function drawVideo6(t) {
+      const c = document.getElementById("vidCanvas6");
+      const cap = document.getElementById("vidCaption6");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width, h = c.height, floorY = 282;
+      drawArenaScene(ctx, w, h, true);
+      drawPerspectiveVBNet(ctx, floorY);
+
+      const p = (t * 0.012) % 1;
+      const blockJump = Math.sin(p * Math.PI * 2) > 0.15 ? Math.sin(p * Math.PI * 2) * 32 : 0;
+      const defSlide = Math.sin(p * Math.PI * 2) * 26;
+
+      drawDetailedAthlete(ctx, {
+        x: 244,
+        floorY,
+        jump: blockJump,
+        dir: 1,
+        kneeFlex: 0.25,
+        armAngle: -1.45,
+        shirtColor: "#22c55e",
+        shortsColor: "#0f172a",
+        secondArmUp: true
+      });
+      drawDetailedAthlete(ctx, {
+        x: 112 + defSlide,
+        floorY,
+        dir: 1,
+        kneeFlex: 0.38,
+        armAngle: 0.55,
+        shirtColor: "#38bdf8",
+        shortsColor: "#0f172a"
+      });
+
+      const bx = 318 - Math.sin(p * Math.PI) * 58;
+      const by = (floorY - 128) + Math.cos(p * Math.PI * 2) * 24;
+
+      drawCinemaBall(ctx, bx, by, 9.5, t * 0.22, "#fde047");
+
+      if (cap) {
+        cap.textContent = "تشكيل حائط الصد بأذرع مرتفعة قرب الشبكة وتغطية الصف الخلفي للدفاع";
+      }
+    }
+
+    const videoDrawers = {
+      1: drawVideo1,
+      2: drawVideo2,
+      3: drawVideo3,
+      4: drawVideo4,
+      5: drawVideo5,
+      6: drawVideo6
+    };
+
+    function updateVideoProgressBar(id, t) {
+      const bar = document.getElementById(`vidProg${id}`);
+      if (!bar) return;
+      const pct = ((t * 0.012) % 1) * 100;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    function renderBuiltInFrame(id) {
+      const state = builtInVideos[id];
+      videoDrawers[id](state.t);
+      updateVideoProgressBar(id, state.t);
+      if (state.playing) {
+        state.t += state.speed;
+        state.raf = requestAnimationFrame(() => renderBuiltInFrame(id));
+      }
+    }
+
+    function toggleBuiltInVideo(id) {
+      const state = builtInVideos[id];
+      const btn = document.getElementById(`toggleVid${id}`);
+      state.playing = !state.playing;
+      if (state.playing) {
+        btn.textContent = "⏸ إيقاف مؤقت";
+        renderBuiltInFrame(id);
+      } else {
+        btn.textContent = "▶ تشغيل";
+        if (state.raf) cancelAnimationFrame(state.raf);
+      }
+    }
+
+    function cycleVideoSpeed(id) {
+      const state = builtInVideos[id];
+      const btn = document.getElementById(`speedVid${id}`);
+      const speeds = [1, 1.5, 0.5];
+      const nextIdx = (speeds.indexOf(state.speed) + 1) % speeds.length;
+      state.speed = speeds[nextIdx];
+      if (btn) btn.textContent = `${state.speed}x`;
+    }
+
+    function restartBuiltInVideo(id) {
+      const state = builtInVideos[id];
+      state.t = 0;
+      videoDrawers[id](0);
+      updateVideoProgressBar(id, 0);
+    }
+
+    // عرض إطارات أولية واضحة فور فتح الصفحة
+    [1, 2, 3, 4, 5, 6].forEach((id) => {
+      videoDrawers[id](0);
+      updateVideoProgressBar(id, 0);
+    });
+
+    function addVbPoint(team, delta) {
+      if (team === "A") {
+        vbA = Math.max(0, vbA + delta);
+        if (delta > 0) vbServer = "A";
+      } else {
+        vbB = Math.max(0, vbB + delta);
+        if (delta > 0) vbServer = "B";
+      }
+      updateVbScoreboard();
+    }
+
+    function resetVbMatch() {
+      vbA = 0;
+      vbB = 0;
+      vbServer = "A";
+      updateVbScoreboard();
+    }
+
+    function getTeamAName() {
+      return (document.getElementById("nameTeamAInput")?.value || "").trim() || "الفريق أ";
+    }
+
+    function getTeamBName() {
+      return (document.getElementById("nameTeamBInput")?.value || "").trim() || "الفريق ب";
+    }
+
+    function updateTeamNames() {
+      updateVbScoreboard();
+    }
+
+    function updateVbScoreboard() {
+      const nA = getTeamAName();
+      const nB = getTeamBName();
+      document.getElementById("vbScoreA").textContent = vbA;
+      document.getElementById("vbScoreB").textContent = vbB;
+
+      const sA = document.getElementById("vbServerA");
+      const sB = document.getElementById("vbServerB");
+
+      if (vbServer === "A") {
+        sA.textContent = `الإرسال مع ${nA}`;
+        sA.classList.remove("muted-pill");
+        sB.textContent = "مستقبل";
+        sB.classList.add("muted-pill");
+      } else {
+        sB.textContent = `الإرسال مع ${nB}`;
+        sB.classList.remove("muted-pill");
+        sA.textContent = "مستقبل";
+        sA.classList.add("muted-pill");
+      }
+
+      const statusEl = document.getElementById("vbMatchStatus");
+      const maxS = Math.max(vbA, vbB);
+      const diff = Math.abs(vbA - vbB);
+
+      if (maxS >= vbTarget && diff >= 2) {
+        const winner = vbA > vbB ? nA : nB;
+        statusEl.textContent = `🏆 انتهى الشوط لصالح ${winner} (${vbA} - ${vbB})`;
+      } else if (vbA >= vbTarget - 1 && vbB >= vbTarget - 1) {
+        statusEl.textContent = `⚖️ تعادل حاسم (${vbA}-${vbB}) — يتطلب التقدم بفارق نقطتين لحسم الشوط`;
+      } else {
+        statusEl.textContent = `الشوط مستمر حتى ${vbTarget} نقطة (فارق نقطتين للحسم)`;
+      }
+    }
+
+    updateVbScoreboard();
+  </script>
+</body>
+</html>
